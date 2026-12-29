@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Calendar, Search, LayoutGrid, GitCommit, Download,
+  Calendar, Search, List, LayoutGrid, GitCommit, Download,
   Shield, GraduationCap, Clock, ChevronLeft, ChevronRight,
-  BookOpen
+  Printer, Bell, BookOpen, FileText
 } from 'lucide-react';
 import { OFFICIAL_CALENDARS, CATEGORY_STYLES, flattenEvents } from './data/calendars.js';
 import AdminDashboard from './components/AdminDashboard.jsx';
@@ -24,17 +24,20 @@ function monthLabel(ym) {
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState('dashboard'); // dashboard | calendar | timetable | admin
+  const [activePage, setActivePage] = useState('dashboard'); // dashboard | calendar | admin
   const [programFilter, setProgramFilter] = useState('ALL');
   const [selectedId, setSelectedId] = useState(OFFICIAL_CALENDARS[0].id);
+  const [semesterFilter, setSemesterFilter] = useState('ALL');
+  const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [monthFilter, setMonthFilter] = useState('All Months');
   const [search, setSearch] = useState('');
-  const [viewMode, setViewMode] = useState('month'); // month | timeline
+  const [viewMode, setViewMode] = useState('month'); // month | list | timeline
   const [activeMonth, setActiveMonth] = useState({ year: 2026, month: 6 }); // July 2026
 
   const showAdmin = activePage === 'admin';
   const showCalendar = activePage === 'calendar';
   const showTimetable = activePage === 'timetable';
+  const setShowAdmin = (val) => setActivePage(val ? 'admin' : 'dashboard');
 
   const visibleCalendars = useMemo(() => {
     if (programFilter === 'ALL') return OFFICIAL_CALENDARS;
@@ -50,6 +53,8 @@ export default function App() {
 
   const filteredEvents = useMemo(() => {
     return allEvents.filter((ev) => {
+      if (semesterFilter !== 'ALL' && ev.semesterCode !== semesterFilter) return false;
+      if (categoryFilter !== 'ALL' && ev.category !== categoryFilter) return false;
       if (monthFilter !== 'All Months' && !ev.startDate.startsWith(monthFilter) && !ev.endDate.startsWith(monthFilter)) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
@@ -57,7 +62,7 @@ export default function App() {
       }
       return true;
     });
-  }, [allEvents, monthFilter, search]);
+  }, [allEvents, semesterFilter, categoryFilter, monthFilter, search]);
 
   const downloadJson = (cal = selectedCalendar) => {
     const blob = new Blob([JSON.stringify(cal, null, 2)], { type: 'application/json' });
@@ -92,19 +97,16 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F7F9] text-slate-900">
-      {/* Quiet Institutional Topbar */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <button
-            onClick={() => setActivePage('dashboard')}
-            className="flex items-center gap-2 text-slate-900 hover:opacity-80 transition"
-          >
-            <GraduationCap className="w-5 h-5 text-[#1D4ED8]" strokeWidth={1.75} />
-            <span className="font-semibold text-sm tracking-tight">KLU Academic Calendars</span>
-          </button>
+    <div className="min-h-screen flex flex-col bg-[#F4F7FC] text-slate-900">
+      {/* KLU ERP Portal Blue Navbar */}
+      <header className="sticky top-0 z-30 bg-gradient-to-r from-[#4A80F0] to-[#5B95F9] text-white shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => setShowAdmin(false)}>
+            <GraduationCap className="w-6 h-6 text-white" />
+            <span className="font-bold text-lg tracking-tight">KLU Calendar Portal</span>
+          </div>
 
-          <nav className="hidden md:flex items-center gap-1 text-sm">
+          <nav className="hidden md:flex items-center gap-1.5 text-sm font-medium">
             {[
               { key: 'ALL', label: 'Dashboard' },
               { key: 'B.TECH', label: 'B.Tech' },
@@ -115,10 +117,10 @@ export default function App() {
                 <button
                   key={tab.key}
                   onClick={() => { setActivePage('dashboard'); setProgramFilter(tab.key); }}
-                  className={`px-3 py-1.5 rounded-md font-medium transition ${
+                  className={`px-4 py-1.5 rounded-lg transition ${
                     active
-                      ? 'bg-slate-100 text-slate-900'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                      ? 'bg-white/25 border border-white/40 text-white shadow-sm'
+                      : 'text-white/90 hover:bg-white/10'
                   }`}
                 >
                   {tab.label}
@@ -127,53 +129,65 @@ export default function App() {
             })}
             <button
               onClick={() => setActivePage('timetable')}
-              className={`px-3 py-1.5 rounded-md font-medium transition ${
+              className={`px-4 py-1.5 rounded-lg transition ${
                 showTimetable
-                  ? 'bg-slate-100 text-slate-900'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  ? 'bg-white/25 border border-white/40 text-white shadow-sm'
+                  : 'text-white/90 hover:bg-white/10'
               }`}
             >
               Timetable
             </button>
           </nav>
 
-          <button
-            onClick={() => setActivePage(showAdmin ? 'dashboard' : 'admin')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition ${
-              showAdmin
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            <Shield className="w-3.5 h-3.5" strokeWidth={1.5} /> Admin
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setShowAdmin(true)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium border transition ${
+                showAdmin
+                  ? 'bg-white text-[#2563EB] border-white'
+                  : 'bg-white/15 border-white/30 text-white hover:bg-white/25'
+              }`}
+            >
+              <Shield className="w-4 h-4" /> Admin
+            </button>
+            <button
+              title="Notifications"
+              className="relative p-2 rounded-full bg-white/15 border border-white/30 hover:bg-white/25 transition"
+            >
+              <Bell className="w-4 h-4" />
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500" />
+            </button>
+          </div>
         </div>
       </header>
 
       {showAdmin ? (
         <main className="flex-1">
-          <AdminDashboard onClose={() => setActivePage('dashboard')} calendars={OFFICIAL_CALENDARS} />
+          <AdminDashboard onClose={() => setShowAdmin(false)} calendars={OFFICIAL_CALENDARS} />
         </main>
       ) : showTimetable ? (
-        <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10">
-          <div className="bg-white rounded-xl border border-slate-200/80 p-8 text-center">
-            <h1 className="text-xl font-semibold text-slate-900">Class timetable</h1>
-            <p className="text-sm text-slate-500 max-w-md mx-auto mt-2">
-              No timetable PDF has been uploaded yet. Upload your official department timetable PDF in the Admin page to populate this schedule.
-            </p>
-            <div className="mt-6 flex justify-center gap-2">
-              <button
-                onClick={() => setActivePage('dashboard')}
-                className="px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Back to dashboard
-              </button>
-              <button
-                onClick={() => setActivePage('admin')}
-                className="px-4 py-2 rounded-lg bg-[#1D4ED8] text-white text-sm font-medium hover:bg-[#1E40AF]"
-              >
-                Open admin
-              </button>
+        <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+          <div className="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+            <div className="h-1 bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#F59E0B]" />
+            <div className="p-6 sm:p-8 text-center">
+              <h2 className="text-2xl font-bold text-slate-900 mb-2">Class Timetable</h2>
+              <p className="text-sm text-slate-500 max-w-xl mx-auto mb-6">
+                No timetable PDF has been uploaded yet. Since this portal displays only official PDF data, please upload your department timetable PDF via the Admin Dashboard or provide it to populate your weekly schedule.
+              </p>
+              <div className="flex justify-center gap-3">
+                <button
+                  onClick={() => setActivePage('dashboard')}
+                  className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  Back to Dashboard
+                </button>
+                <button
+                  onClick={() => setActivePage('admin')}
+                  className="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700"
+                >
+                  Open Admin Upload
+                </button>
+              </div>
             </div>
           </div>
         </main>
@@ -181,110 +195,136 @@ export default function App() {
         <main className="flex-1 pb-12">
           {/* Dashboard Page */}
           {!showCalendar && (
-            <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                <div>
-                  <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-                    Academic calendars, 2026–27
-                  </h1>
-                  <p className="text-sm text-slate-500 mt-1">
-                    Official B.Tech and M.Tech schedules extracted from university PDFs
-                  </p>
-                </div>
-                <div className="flex md:hidden gap-1">
-                  {[
-                    { key: 'ALL', label: 'All' },
-                    { key: 'B.TECH', label: 'B.Tech' },
-                    { key: 'M.TECH', label: 'M.Tech' }
-                  ].map((tab) => (
-                    <button
-                      key={tab.key}
-                      onClick={() => setProgramFilter(tab.key)}
-                      className={`px-3 py-1 rounded-md text-xs font-medium ${
-                        programFilter === tab.key
-                          ? 'bg-slate-900 text-white'
-                          : 'bg-white border border-slate-200 text-slate-600'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
+          <>
+          {/* Centered Welcome Heading (matching template) */}
+          <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-6 text-center">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+              Welcome, <span className="text-[#2563EB]">A.Y. 2026–27</span>
+            </h1>
+            <p className="text-slate-500 mt-2 text-sm sm:text-base">
+              Explore the official KL University academic calendars, exam schedules, and key dates
+            </p>
+            {/* Mobile program pills */}
+            <div className="mt-4 flex md:hidden justify-center gap-2">
+              {[
+                { key: 'ALL', label: 'All' },
+                { key: 'B.TECH', label: 'B.Tech' },
+                { key: 'M.TECH', label: 'M.Tech' }
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => setProgramFilter(tab.key)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold transition ${
+                    programFilter === tab.key
+                      ? 'bg-[#2563EB] text-white'
+                      : 'bg-white text-slate-600 border border-slate-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </section>
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                {visibleCalendars.map((cal) => {
-                  const isSelected = cal.id === selectedCalendar.id;
-                  return (
-                    <div
-                      key={cal.id}
-                      className={`p-5 rounded-xl bg-white border transition ${
-                        isSelected ? 'border-slate-300' : 'border-slate-200/80 hover:border-slate-300'
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-3 mb-2">
-                        <div>
-                          <div className="text-xs font-medium text-slate-500">
-                            {cal.programLabel} · {cal.regulation}
+          {/* Important Documents Card with Gradient Top Border */}
+          <section className="max-w-5xl mx-auto px-4 sm:px-6">
+            <div className="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+              <div className="h-1 bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#F59E0B]" />
+              <div className="p-6 sm:p-8">
+                <h2 className="text-xl font-bold text-slate-900 flex items-center justify-center gap-2 mb-6">
+                  <FileText className="w-5 h-5 text-[#2563EB]" /> Official Academic Calendars
+                </h2>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {visibleCalendars.map((cal, idx) => {
+                    const isSelected = cal.id === selectedCalendar.id;
+                    const isOrange = idx % 2 === 1;
+                    return (
+                      <div
+                        key={cal.id}
+                        className={`p-5 rounded-2xl border transition bg-white ${
+                          isSelected
+                            ? 'border-[#3B82F6] ring-2 ring-[#3B82F6]/15 shadow-sm'
+                            : 'border-slate-200 hover:border-slate-300'
+                        }`}
+                      >
+                        <div className="flex items-start gap-3 mb-3">
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                            isOrange ? 'bg-orange-50 text-orange-500' : 'bg-emerald-50 text-emerald-600'
+                          }`}>
+                            <Calendar className="w-5 h-5" />
                           </div>
-                          <h2 className="font-semibold text-slate-900 mt-0.5 leading-snug">
-                            {cal.categoryLabel}
-                          </h2>
+                          <div>
+                            <h3 className="font-bold text-slate-900 leading-snug">{cal.categoryLabel}</h3>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                              {cal.programLabel} • {cal.regulation} • {cal.semesters.length} terms
+                            </p>
+                          </div>
                         </div>
-                        <Calendar className="w-4 h-4 text-slate-400 shrink-0 mt-1" strokeWidth={1.5} />
+                        <p className="text-xs text-slate-500 mb-4 line-clamp-2">{cal.title}</p>
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => {
+                              setSelectedId(cal.id);
+                              setSemesterFilter('ALL');
+                              setActivePage('calendar');
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold text-white transition ${
+                              isOrange
+                                ? 'bg-[#F59E0B] hover:bg-[#D97706]'
+                                : 'bg-[#00B800] hover:bg-[#009900]'
+                            }`}
+                          >
+                            <BookOpen className="w-4 h-4" /> View Calendar
+                          </button>
+                          <button
+                            onClick={() => downloadJson(cal)}
+                            title="Download Calendar"
+                            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border text-xs font-semibold transition ${
+                              isOrange
+                                ? 'bg-orange-50 border-orange-100 text-orange-600 hover:bg-orange-100'
+                                : 'bg-emerald-50 border-emerald-100 text-emerald-700 hover:bg-emerald-100'
+                            }`}
+                          >
+                            <Download className="w-4 h-4" /> Download
+                          </button>
+                        </div>
                       </div>
-                      <p className="text-xs text-slate-500 mb-4 line-clamp-1">{cal.title}</p>
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => {
-                            setSelectedId(cal.id);
-                            setActivePage('calendar');
-                            window.scrollTo({ top: 0, behavior: 'smooth' });
-                          }}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-medium transition"
-                        >
-                          <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} /> View calendar
-                        </button>
-                        <button
-                          onClick={() => downloadJson(cal)}
-                          title="Download calendar JSON"
-                          className="inline-flex items-center gap-1.5 py-2 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition"
-                        >
-                          <Download className="w-3.5 h-3.5" strokeWidth={1.5} /> Download
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
-            </section>
+            </div>
+          </section>
+          </>
           )}
 
           {/* Separate Calendar Detail Page */}
           {showCalendar && (
-            <section id="calendar-viewer" className="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
-              <div className="mb-4 flex items-center justify-between gap-2">
-                <button
-                  onClick={() => setActivePage('dashboard')}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition"
-                >
-                  <ChevronLeft className="w-4 h-4" strokeWidth={1.5} /> Dashboard
-                </button>
-                <button
-                  onClick={() => downloadJson(selectedCalendar)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-xs font-medium hover:bg-[#1E40AF] transition"
-                >
-                  <Download className="w-3.5 h-3.5" strokeWidth={1.5} /> Download
-                </button>
-              </div>
-
-              <div className="bg-white rounded-xl border border-slate-200/80 overflow-hidden">
-                <div className="p-5 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <h1 className="text-base font-semibold text-slate-900">{selectedCalendar.title}</h1>
-                    <p className="text-xs text-slate-500 mt-0.5">Source: {selectedCalendar.sourcePdf}</p>
-                  </div>
-                  <div className="inline-flex bg-slate-100 p-0.5 rounded-lg self-start">
+          <section id="calendar-viewer" className="max-w-5xl mx-auto px-4 sm:px-6 mt-8">
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <button
+                onClick={() => setActivePage('dashboard')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition"
+              >
+                <ChevronLeft className="w-4 h-4" /> Back to Dashboard
+              </button>
+              <button
+                onClick={() => downloadJson(selectedCalendar)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00B800] text-white text-sm font-semibold hover:bg-[#009900] shadow-sm transition"
+              >
+                <Download className="w-4 h-4" /> Download
+              </button>
+            </div>
+            <div className="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+              <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-bold text-slate-900">{selectedCalendar.title}</h2>
+                  <p className="text-xs text-slate-500 mt-0.5">Source PDF: {selectedCalendar.sourcePdf}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex bg-slate-100 p-1 rounded-lg">
                     {[
                       { id: 'month', icon: LayoutGrid, label: 'Month' },
                       { id: 'timeline', icon: GitCommit, label: 'Timeline' }
@@ -292,127 +332,148 @@ export default function App() {
                       <button
                         key={id}
                         onClick={() => setViewMode(id)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition ${
-                          viewMode === id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-medium transition ${
+                          viewMode === id ? 'bg-white text-[#2563EB] shadow-sm' : 'text-slate-600'
                         }`}
                       >
-                        <Icon className="w-3.5 h-3.5" strokeWidth={1.5} /> {label}
+                        <Icon className="w-3.5 h-3.5" /> {label}
                       </button>
                     ))}
                   </div>
                 </div>
+              </div>
 
-                {/* Filters */}
-                <div className="p-4 bg-slate-50/70 border-b border-slate-200/80 grid sm:grid-cols-2 gap-3">
-                  <div className="relative">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" strokeWidth={1.5} />
-                    <input
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      placeholder="Search"
-                      className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8]"
-                    />
-                  </div>
-                  <select
-                    value={monthFilter}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setMonthFilter(val);
-                      if (val !== 'All Months') {
-                        const [y, m] = val.split('-');
-                        setActiveMonth({ year: Number(y), month: Number(m) - 1 });
-                      }
-                    }}
-                    className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15 focus:border-[#1D4ED8]"
-                  >
-                    {MONTHS.map((m) => (
-                      <option key={m} value={m}>{monthLabel(m)}</option>
-                    ))}
-                  </select>
+              {/* Filters */}
+              <div className="p-4 bg-[#F8FAFC] border-b border-slate-100 grid sm:grid-cols-2 gap-3">
+                <div className="relative">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <input
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search events, exams..."
+                    className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20"
+                  />
                 </div>
+                <select
+                  value={monthFilter}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setMonthFilter(val);
+                    if (val !== 'All Months') {
+                      const [y, m] = val.split('-');
+                      setActiveMonth({ year: Number(y), month: Number(m) - 1 });
+                    }
+                  }}
+                  className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg"
+                >
+                  {MONTHS.map((m) => (
+                    <option key={m} value={m}>{monthLabel(m)}</option>
+                  ))}
+                </select>
+              </div>
 
-                {/* View Body */}
-                <div className="p-5">
-                  {viewMode === 'month' && (
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <button onClick={() => shiftMonth(-1)} className="p-1.5 border border-slate-200 rounded-lg hover:bg-slate-50">
-                          <ChevronLeft className="w-4 h-4 text-slate-600" strokeWidth={1.5} />
-                        </button>
-                        <h2 className="text-sm font-semibold text-slate-900">
-                          {new Date(activeMonth.year, activeMonth.month, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}
-                        </h2>
-                        <button onClick={() => shiftMonth(1)} className="p-1.5 border border-slate-200 rounded-lg hover:bg-slate-50">
-                          <ChevronRight className="w-4 h-4 text-slate-600" strokeWidth={1.5} />
-                        </button>
-                      </div>
-                      <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-slate-500 mb-1.5">
-                        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <div key={d} className="py-1">{d}</div>)}
-                      </div>
-                      <div className="grid grid-cols-7 gap-1">
-                        {monthGrid.map((cell, i) => (
-                          <div
-                            key={i}
-                            className={`min-h-[84px] p-1.5 rounded-lg border text-xs ${
-                              cell ? 'bg-white border-slate-200/80' : 'bg-slate-50/50 border-transparent'
-                            }`}
-                          >
-                            {cell && (
-                              <>
-                                <div className="font-medium text-slate-600 tabular-nums mb-1">{cell.day}</div>
-                                <div className="space-y-1">
-                                  {[...cell.events]
-                                    .sort((a, b) => (a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0))
-                                    .map((ev) => {
-                                      const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
-                                      return (
-                                        <div
-                                          key={ev.id}
-                                          className={`truncate px-1.5 py-0.5 rounded text-[10px] font-medium border ${st.badge}`}
-                                          title={ev.title}
-                                        >
-                                          {ev.title}
-                                        </div>
-                                      );
-                                    })}
-                                </div>
-                              </>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {viewMode === 'timeline' && (
-                    <div className="relative pl-5 border-l border-slate-200 space-y-5">
-                      {filteredEvents.map((ev) => {
-                        const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
+              {/* View Body */}
+              <div className="p-5 sm:p-6">
+                {viewMode === 'list' && (
+                  <div className="space-y-3">
+                    {filteredEvents.length === 0 ? (
+                      <p className="text-sm text-slate-500 py-8 text-center">No events match your filters.</p>
+                    ) : (
+                      filteredEvents.map((ev) => {
+                        const style = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
                         return (
-                          <div key={ev.id} className="relative">
-                            <span className={`absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-white ${st.dot}`} />
-                            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 tabular-nums">
-                              <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
-                              {ev.startDate === ev.endDate ? formatDate(ev.startDate) : `${formatDate(ev.startDate)} – ${formatDate(ev.endDate)}`}
+                          <div key={ev.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border border-slate-200 rounded-xl hover:bg-slate-50 transition">
+                            <div className="space-y-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${style.badge}`}>
+                                  {style.label}
+                                </span>
+                                <span className="text-xs text-slate-500">{ev.semesterName}</span>
+                              </div>
+                              <div className="font-semibold text-slate-900">{ev.title}</div>
+                              {ev.description && ev.description !== ev.title && (
+                                <div className="text-xs text-slate-500">{ev.description}</div>
+                              )}
                             </div>
-                            <div className="font-medium text-sm text-slate-900 mt-0.5">{ev.title}</div>
-                            <div className="text-xs text-slate-500">{ev.semesterName} · {st.label}</div>
+                            <div className="flex items-center gap-1.5 text-sm font-medium text-slate-700 shrink-0 bg-blue-50 px-3 py-1.5 rounded-lg">
+                              <Clock className="w-4 h-4 text-[#2563EB]" />
+                              {ev.startDate === ev.endDate
+                                ? formatDate(ev.startDate)
+                                : `${formatDate(ev.startDate)} – ${formatDate(ev.endDate)}`}
+                            </div>
                           </div>
                         );
-                      })}
+                      })
+                    )}
+                  </div>
+                )}
+
+                {viewMode === 'month' && (
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <button onClick={() => shiftMonth(-1)} className="p-2 border rounded-lg hover:bg-slate-100"><ChevronLeft className="w-4 h-4" /></button>
+                      <h3 className="font-bold text-slate-900">
+                        {new Date(activeMonth.year, activeMonth.month, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}
+                      </h3>
+                      <button onClick={() => shiftMonth(1)} className="p-2 border rounded-lg hover:bg-slate-100"><ChevronRight className="w-4 h-4" /></button>
                     </div>
-                  )}
-                </div>
+                    <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500 mb-1">
+                      {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <div key={d} className="py-1">{d}</div>)}
+                    </div>
+                    <div className="grid grid-cols-7 gap-1">
+                      {monthGrid.map((cell, i) => (
+                        <div key={i} className={`min-h-[82px] p-1.5 rounded-lg border text-xs ${cell ? 'bg-white border-slate-200' : 'bg-slate-50 border-transparent'}`}>
+                          {cell && (
+                            <>
+                              <div className="font-semibold text-slate-700 mb-1">{cell.day}</div>
+                              <div className="space-y-1">
+                                {[...cell.events]
+                                  .sort((a, b) => (a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0))
+                                  .map((ev) => {
+                                    const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
+                                    return (
+                                      <div key={ev.id} className={`truncate px-1.5 py-0.5 rounded text-[10px] font-medium border ${st.badge}`} title={ev.title}>
+                                        {ev.title}
+                                      </div>
+                                    );
+                                  })}
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {viewMode === 'timeline' && (
+                  <div className="relative pl-6 border-l-2 border-blue-100 space-y-5">
+                    {filteredEvents.map((ev) => {
+                      const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
+                      return (
+                        <div key={ev.id} className="relative">
+                          <span className={`absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full ring-4 ring-white ${st.dot}`} />
+                          <div className="text-xs font-semibold text-[#2563EB]">
+                            {ev.startDate === ev.endDate ? formatDate(ev.startDate) : `${formatDate(ev.startDate)} – ${formatDate(ev.endDate)}`}
+                          </div>
+                          <div className="font-semibold text-slate-900 mt-0.5">{ev.title}</div>
+                          <div className="text-xs text-slate-500">{ev.semesterName} • {st.label}</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-            </section>
+            </div>
+          </section>
           )}
         </main>
       )}
 
-      <footer className="bg-white border-t border-slate-200/80 mt-auto">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-500">
-          <div>Koneru Lakshmaiah Education Foundation · Green Fields, Vaddeswaram</div>
-          <div>A.Y. 2026–27</div>
+      <footer className="bg-white border-t border-slate-200 mt-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-500">
+          <div>Koneru Lakshmaiah Education Foundation (KL University) • Green Fields, Vaddeswaram</div>
+          <div>Official A.Y. 2026–27 Academic Calendar Portal</div>
         </div>
       </footer>
     </div>
