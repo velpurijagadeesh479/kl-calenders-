@@ -119,11 +119,24 @@ export default function App() {
     return cells;
   };
 
+  const selectableMonths = MONTHS.filter((m) => m !== 'All Months');
+  const slideMonth = (delta) => {
+    const idx = selectableMonths.indexOf(monthFilter);
+    if (idx === -1) {
+      setMonthFilter(selectableMonths[0]);
+      return;
+    }
+    const nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < selectableMonths.length) {
+      const nextYm = selectableMonths[nextIdx];
+      setMonthFilter(nextYm);
+      const [y, m] = nextYm.split('-');
+      setActiveMonth({ year: Number(y), month: Number(m) - 1 });
+    }
+  };
+
   const shiftMonth = (delta) => {
-    setActiveMonth((prev) => {
-      const d = new Date(prev.year, prev.month + delta, 1);
-      return { year: d.getFullYear(), month: d.getMonth() };
-    });
+    slideMonth(delta);
   };
 
   return (
@@ -408,8 +421,30 @@ export default function App() {
                           return ev.startDate.startsWith(ym) || ev.endDate.startsWith(ym);
                         });
                         return (
-                          <div key={`${year}-${month}`} className="border border-slate-200 rounded-xl p-4 bg-white shadow-sm">
-                            <h3 className="font-bold text-lg text-slate-900 mb-4">{title}</h3>
+                          <div key={`${year}-${month}`} className="border border-slate-200 rounded-xl p-4 bg-white shadow-sm transition-all">
+                            <div className="flex items-center justify-between mb-4">
+                              {monthsToShow.length === 1 ? (
+                                <button
+                                  onClick={() => slideMonth(-1)}
+                                  disabled={selectableMonths.indexOf(monthFilter) <= 0}
+                                  title="Previous month"
+                                  className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-35 disabled:cursor-not-allowed transition"
+                                >
+                                  <ChevronLeft className="w-5 h-5 text-slate-700" />
+                                </button>
+                              ) : <div />}
+                              <h3 className="font-bold text-lg text-slate-900 text-center">{title}</h3>
+                              {monthsToShow.length === 1 ? (
+                                <button
+                                  onClick={() => slideMonth(1)}
+                                  disabled={selectableMonths.indexOf(monthFilter) >= selectableMonths.length - 1}
+                                  title="Next month"
+                                  className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-35 disabled:cursor-not-allowed transition"
+                                >
+                                  <ChevronRight className="w-5 h-5 text-slate-700" />
+                                </button>
+                              ) : <div />}
+                            </div>
                             <div className={`grid gap-6 ${monthsToShow.length === 1 ? 'md:grid-cols-[1.4fr_1fr]' : 'grid-cols-1'}`}>
                               <div>
                                 <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-slate-500 mb-2">
