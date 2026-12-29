@@ -1,11 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Calendar, Search, List, LayoutGrid, GitCommit, Download,
-  Shield, GraduationCap, Clock, ChevronLeft, ChevronRight,
-  Printer, Bell, BookOpen, FileText
+  Calendar, Search, LayoutGrid, GitCommit, Download,
+  GraduationCap, Clock, ChevronLeft, ChevronRight,
+  Bell, BookOpen, FileText
 } from 'lucide-react';
 import { OFFICIAL_CALENDARS, CATEGORY_STYLES, flattenEvents } from './data/calendars.js';
-import AdminDashboard from './components/AdminDashboard.jsx';
 
 const MONTHS = [
   'All Months', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11',
@@ -112,7 +111,7 @@ export default function App() {
               { key: 'B.TECH', label: 'B.Tech' },
               { key: 'M.TECH', label: 'M.Tech' }
             ].map((tab) => {
-              const active = !showAdmin && !showTimetable && programFilter === tab.key;
+              const active = programFilter === tab.key;
               return (
                 <button
                   key={tab.key}
@@ -127,29 +126,9 @@ export default function App() {
                 </button>
               );
             })}
-            <button
-              onClick={() => setActivePage('timetable')}
-              className={`px-4 py-1.5 rounded-lg transition ${
-                showTimetable
-                  ? 'bg-white/25 border border-white/40 text-white shadow-sm'
-                  : 'text-white/90 hover:bg-white/10'
-              }`}
-            >
-              Timetable
-            </button>
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowAdmin(true)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium border transition ${
-                showAdmin
-                  ? 'bg-white text-[#2563EB] border-white'
-                  : 'bg-white/15 border-white/30 text-white hover:bg-white/25'
-              }`}
-            >
-              <Shield className="w-4 h-4" /> Admin
-            </button>
             <button
               title="Notifications"
               className="relative p-2 rounded-full bg-white/15 border border-white/30 hover:bg-white/25 transition"
@@ -161,38 +140,7 @@ export default function App() {
         </div>
       </header>
 
-      {showAdmin ? (
-        <main className="flex-1">
-          <AdminDashboard onClose={() => setShowAdmin(false)} calendars={OFFICIAL_CALENDARS} />
-        </main>
-      ) : showTimetable ? (
-        <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
-          <div className="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
-            <div className="h-1 bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#F59E0B]" />
-            <div className="p-6 sm:p-8 text-center">
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">Class Timetable</h2>
-              <p className="text-sm text-slate-500 max-w-xl mx-auto mb-6">
-                No timetable PDF has been uploaded yet. Since this portal displays only official PDF data, please upload your department timetable PDF via the Admin Dashboard or provide it to populate your weekly schedule.
-              </p>
-              <div className="flex justify-center gap-3">
-                <button
-                  onClick={() => setActivePage('dashboard')}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                >
-                  Back to Dashboard
-                </button>
-                <button
-                  onClick={() => setActivePage('admin')}
-                  className="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700"
-                >
-                  Open Admin Upload
-                </button>
-              </div>
-            </div>
-          </div>
-        </main>
-      ) : (
-        <main className="flex-1 pb-12">
+      <main className="flex-1 pb-12">
           {/* Dashboard Page */}
           {!showCalendar && (
           <>
@@ -468,7 +416,6 @@ export default function App() {
           </section>
           )}
         </main>
-      )}
 
       <footer className="bg-white border-t border-slate-200 mt-8">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-500">
