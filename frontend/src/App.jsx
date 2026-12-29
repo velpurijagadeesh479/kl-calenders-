@@ -281,7 +281,7 @@ export default function App() {
 
           {/* Separate Calendar Detail Page */}
           {showCalendar && (
-          <section id="calendar-viewer" className="max-w-5xl mx-auto px-4 sm:px-6 mt-8">
+          <section id="calendar-viewer" className="max-w-6xl mx-auto px-4 sm:px-6 mt-8">
             <div className="mb-4 flex items-center justify-between gap-2">
               <button
                 onClick={() => setActivePage('dashboard')}
@@ -409,15 +409,15 @@ export default function App() {
                         });
                         return (
                           <div key={`${year}-${month}`} className="border border-slate-200 rounded-xl p-4 bg-white shadow-sm">
-                            <h3 className="font-bold text-base text-slate-900 mb-3">{title}</h3>
-                            <div className={`grid gap-4 ${monthsToShow.length === 1 ? 'md:grid-cols-[1.2fr_1fr]' : 'grid-cols-1'}`}>
+                            <h3 className="font-bold text-lg text-slate-900 mb-4">{title}</h3>
+                            <div className={`grid gap-6 ${monthsToShow.length === 1 ? 'md:grid-cols-[1.4fr_1fr]' : 'grid-cols-1'}`}>
                               <div>
-                                <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-semibold text-slate-500 mb-1">
+                                <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-slate-500 mb-2">
                                   {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <div key={d}>{d}</div>)}
                                 </div>
-                                <div className="grid grid-cols-7 gap-1">
+                                <div className="grid grid-cols-7 gap-1.5">
                                   {cells.map((cell, i) => {
-                                    if (!cell) return <div key={i} className="h-9" />;
+                                    if (!cell) return <div key={i} className="h-12" />;
                                     const primary = [...cell.events].sort((a, b) =>
                                       a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0
                                     )[0];
@@ -427,7 +427,7 @@ export default function App() {
                                       <div
                                         key={i}
                                         title={tooltip || undefined}
-                                        className={`h-9 flex items-center justify-center rounded-md text-xs font-medium border ${
+                                        className={`h-12 flex items-center justify-center rounded-lg text-sm font-medium border ${
                                           st ? `${st.badge} font-bold cursor-help` : 'bg-white border-slate-100 text-slate-700'
                                         }`}
                                       >
