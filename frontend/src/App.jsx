@@ -324,15 +324,8 @@ export default function App() {
                   <p className="text-xs text-slate-500 mt-0.5">Source PDF: {selectedCalendar.sourcePdf}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-slate-200 rounded-lg hover:bg-slate-50"
-                  >
-                    <Printer className="w-3.5 h-3.5" /> Print / PDF
-                  </button>
                   <div className="inline-flex bg-slate-100 p-1 rounded-lg">
                     {[
-                      { id: 'list', icon: List, label: 'List' },
                       { id: 'month', icon: LayoutGrid, label: 'Month' },
                       { id: 'timeline', icon: GitCommit, label: 'Timeline' }
                     ].map(({ id, icon: Icon, label }) => (
