@@ -445,14 +445,14 @@ export default function App() {
                                 </button>
                               ) : <div />}
                             </div>
-                            <div className={`grid gap-6 ${monthsToShow.length === 1 ? 'md:grid-cols-[1.4fr_1fr]' : 'grid-cols-1'}`}>
+                            <div className={`grid gap-6 ${monthsToShow.length === 1 ? 'md:grid-cols-[2fr_1fr]' : 'grid-cols-1'}`}>
                               <div>
-                                <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-slate-500 mb-2">
+                                <div className="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-slate-500 mb-2">
                                   {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <div key={d}>{d}</div>)}
                                 </div>
-                                <div className="grid grid-cols-7 gap-1.5">
+                                <div className="grid grid-cols-7 gap-2">
                                   {cells.map((cell, i) => {
-                                    if (!cell) return <div key={i} className="h-12" />;
+                                    if (!cell) return <div key={i} className="h-16" />;
                                     const primary = [...cell.events].sort((a, b) =>
                                       a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0
                                     )[0];
@@ -462,7 +462,7 @@ export default function App() {
                                       <div
                                         key={i}
                                         title={tooltip || undefined}
-                                        className={`h-12 flex items-center justify-center rounded-lg text-sm font-medium border ${
+                                        className={`h-16 flex items-center justify-center rounded-xl text-base font-medium border ${
                                           st ? `${st.badge} font-bold cursor-help` : 'bg-white border-slate-100 text-slate-700'
                                         }`}
                                       >
