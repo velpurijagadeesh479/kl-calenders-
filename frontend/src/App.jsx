@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   Calendar, Search, LayoutGrid, GitCommit, Download,
   GraduationCap, Clock, ChevronLeft, ChevronRight,
-  Bell, BookOpen, FileText
+  Bell, BookOpen, FileText, Columns3
 } from 'lucide-react';
 import { OFFICIAL_CALENDARS, CATEGORY_STYLES, flattenEvents } from './data/calendars.js';
 
@@ -14,6 +14,13 @@ const MONTHS = [
 function formatDate(d) {
   if (!d) return '';
   return new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function formatCategoryLabel(label) {
+  return label
+    .replace(/\bFirst Year\b/g, 'I Year')
+    .replace(/\bSecond Year\b/g, 'II Year')
+    .replace(/\bThird & Fourth Year\b/g, 'III & IV Year');
 }
 
 function monthLabel(ym) {
@@ -200,10 +207,10 @@ export default function App() {
                           <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                             isOrange ? 'bg-orange-50 text-orange-500' : 'bg-emerald-50 text-emerald-600'
                           }`}>
-                            <Calendar className="w-5 h-5" />
+                            <Columns3 className="w-5 h-5" />
                           </div>
                           <div>
-                            <h3 className="font-bold text-slate-900 leading-snug">{cal.categoryLabel}</h3>
+                            <h3 className="font-bold text-slate-900 leading-snug">{formatCategoryLabel(cal.categoryLabel)}</h3>
                             <p className="text-xs text-slate-500 mt-0.5">
                               {cal.programLabel} • {cal.regulation} • {cal.semesters.length} terms
                             </p>
