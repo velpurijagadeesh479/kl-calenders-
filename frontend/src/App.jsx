@@ -434,17 +434,16 @@ export default function App() {
                             <>
                               <div className="font-semibold text-slate-700 mb-1">{cell.day}</div>
                               <div className="space-y-1">
-                                {cell.events.slice(0, 2).map((ev) => {
-                                  const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
-                                  return (
-                                    <div key={ev.id} className={`truncate px-1.5 py-0.5 rounded text-[10px] font-medium border ${st.badge}`} title={ev.title}>
-                                      {ev.title}
-                                    </div>
-                                  );
-                                })}
-                                {cell.events.length > 2 && (
-                                  <div className="text-[10px] text-slate-400">+{cell.events.length - 2} more</div>
-                                )}
+                                {[...cell.events]
+                                  .sort((a, b) => (a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0))
+                                  .map((ev) => {
+                                    const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
+                                    return (
+                                      <div key={ev.id} className={`truncate px-1.5 py-0.5 rounded text-[10px] font-medium border ${st.badge}`} title={ev.title}>
+                                        {ev.title}
+                                      </div>
+                                    );
+                                  })}
                               </div>
                             </>
                           )}
