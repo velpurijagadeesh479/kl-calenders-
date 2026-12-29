@@ -605,20 +605,33 @@ export default function App() {
                                 <div className="grid grid-cols-7 gap-1.5">
                                   {cells.map((cell, i) => {
                                     if (!cell) return <div key={i} className="h-12" />;
-                                    const primary = [...cell.events].sort((a, b) =>
-                                      a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0
-                                    )[0];
+                                    const sortedEvents = [...cell.events].sort((a, b) => {
+                                      const aSingle = a.startDate === a.endDate ? 0 : 1;
+                                      const bSingle = b.startDate === b.endDate ? 0 : 1;
+                                      if (aSingle !== bSingle) return aSingle - bSingle;
+                                      const prio = { HOLIDAY: 0, DEADLINE: 1, COMPLETION: 2, COMMENCEMENT: 3, EXAMINATION: 4, ASSIGNMENT: 5, REGISTRATION: 6, ACADEMIC_EVENT: 7 };
+                                      return (prio[a.category] ?? 9) - (prio[b.category] ?? 9);
+                                    });
+                                    const primary = sortedEvents[0];
                                     const st = primary ? CATEGORY_STYLES[primary.category] || CATEGORY_STYLES.ACADEMIC_EVENT : null;
-                                    const tooltip = cell.events.map((e) => e.title).join('\n');
+                                    const tooltip = sortedEvents.map((e) => e.title).join('\n');
+                                    const uniqueDots = [...new Set(sortedEvents.map((e) => (CATEGORY_STYLES[e.category] || CATEGORY_STYLES.ACADEMIC_EVENT).dot))];
                                     return (
                                       <div
                                         key={i}
                                         title={tooltip || undefined}
-                                        className={`h-12 flex items-center justify-center rounded-lg text-sm font-medium border ${
+                                        className={`h-12 flex flex-col items-center justify-center rounded-lg text-sm font-medium border ${
                                           st ? `${st.badge} font-bold cursor-help` : 'bg-white border-slate-100 text-slate-700'
                                         }`}
                                       >
-                                        {cell.day}
+                                        <span>{cell.day}</span>
+                                        {uniqueDots.length > 1 && (
+                                          <span className="flex gap-0.5 mt-0.5">
+                                            {uniqueDots.slice(0, 4).map((dot, di) => (
+                                              <span key={di} className={`w-1.5 h-1.5 rounded-full ${dot}`} />
+                                            ))}
+                                          </span>
+                                        )}
                                       </div>
                                     );
                                   })}
