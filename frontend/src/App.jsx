@@ -30,15 +30,19 @@ function monthLabel(ym) {
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState('dashboard'); // dashboard | calendar | admin
+  const now = new Date();
+  const currentYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const defaultMonth = MONTHS.includes(currentYm) ? currentYm : 'All Months';
+
+  const [activePage, setActivePage] = useState('dashboard'); // dashboard | calendar
   const [programFilter, setProgramFilter] = useState('ALL');
   const [selectedId, setSelectedId] = useState(OFFICIAL_CALENDARS[0].id);
   const [semesterFilter, setSemesterFilter] = useState('ALL');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
-  const [monthFilter, setMonthFilter] = useState('All Months');
+  const [monthFilter, setMonthFilter] = useState(defaultMonth);
   const [search, setSearch] = useState('');
-  const [viewMode, setViewMode] = useState('month'); // month | list | timeline
-  const [activeMonth, setActiveMonth] = useState({ year: 2026, month: 6 }); // July 2026
+  const [viewMode, setViewMode] = useState('month'); // month | timeline
+  const [activeMonth, setActiveMonth] = useState({ year: now.getFullYear(), month: now.getMonth() });
 
   const showAdmin = activePage === 'admin';
   const showCalendar = activePage === 'calendar';
@@ -404,48 +408,66 @@ export default function App() {
                           return ev.startDate.startsWith(ym) || ev.endDate.startsWith(ym);
                         });
                         return (
-                          <div key={`${year}-${month}`} className="border border-slate-200 rounded-xl p-3 bg-white shadow-sm">
-                            <h3 className="font-bold text-center text-sm text-slate-900 mb-2">{title}</h3>
-                            <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-semibold text-slate-500 mb-1">
-                              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <div key={d}>{d}</div>)}
-                            </div>
-                            <div className="grid grid-cols-7 gap-0.5">
-                              {cells.map((cell, i) => {
-                                if (!cell) return <div key={i} className="h-8" />;
-                                const primary = [...cell.events].sort((a, b) =>
-                                  a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0
-                                )[0];
-                                const st = primary ? CATEGORY_STYLES[primary.category] || CATEGORY_STYLES.ACADEMIC_EVENT : null;
-                                const tooltip = cell.events.map((e) => e.title).join('\n');
-                                return (
-                                  <div
-                                    key={i}
-                                    title={tooltip || undefined}
-                                    className={`h-8 flex items-center justify-center rounded text-[11px] font-medium border ${
-                                      st ? `${st.badge} font-bold cursor-help` : 'bg-white border-slate-100 text-slate-700'
-                                    }`}
-                                  >
-                                    {cell.day}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                            {monthEvents.length > 0 && (
-                              <div className="mt-2.5 pt-2 border-t border-slate-100 space-y-1">
-                                {monthEvents.map((ev) => {
-                                  const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
-                                  return (
-                                    <div key={ev.id} className="flex items-start gap-1.5 text-[10px] leading-tight">
-                                      <span className={`w-2 h-2 rounded-full mt-0.5 shrink-0 ${st.dot}`} />
-                                      <span className="text-slate-700">
-                                        <span className="font-semibold">{ev.startDate.slice(8)}</span>
-                                        {ev.endDate !== ev.startDate ? `–${ev.endDate.slice(8)}` : ''}: {ev.title}
-                                      </span>
-                                    </div>
-                                  );
-                                })}
+                          <div key={`${year}-${month}`} className="border border-slate-200 rounded-xl p-4 bg-white shadow-sm">
+                            <h3 className="font-bold text-base text-slate-900 mb-3">{title}</h3>
+                            <div className={`grid gap-4 ${monthsToShow.length === 1 ? 'md:grid-cols-[1.2fr_1fr]' : 'grid-cols-1'}`}>
+                              <div>
+                                <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-semibold text-slate-500 mb-1">
+                                  {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <div key={d}>{d}</div>)}
+                                </div>
+                                <div className="grid grid-cols-7 gap-1">
+                                  {cells.map((cell, i) => {
+                                    if (!cell) return <div key={i} className="h-9" />;
+                                    const primary = [...cell.events].sort((a, b) =>
+                                      a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0
+                                    )[0];
+                                    const st = primary ? CATEGORY_STYLES[primary.category] || CATEGORY_STYLES.ACADEMIC_EVENT : null;
+                                    const tooltip = cell.events.map((e) => e.title).join('\n');
+                                    return (
+                                      <div
+                                        key={i}
+                                        title={tooltip || undefined}
+                                        className={`h-9 flex items-center justify-center rounded-md text-xs font-medium border ${
+                                          st ? `${st.badge} font-bold cursor-help` : 'bg-white border-slate-100 text-slate-700'
+                                        }`}
+                                      >
+                                        {cell.day}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
                               </div>
-                            )}
+
+                              <div className="border-t md:border-t-0 md:border-l border-slate-100 pt-3 md:pt-0 md:pl-4 flex flex-col justify-start">
+                                <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">
+                                  Events & Color Key
+                                </div>
+                                {monthEvents.length === 0 ? (
+                                  <p className="text-xs text-slate-400">No events scheduled for this month.</p>
+                                ) : (
+                                  <div className="space-y-2">
+                                    {monthEvents.map((ev) => {
+                                      const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
+                                      return (
+                                        <div key={ev.id} className="flex items-start gap-2 text-xs leading-snug">
+                                          <span className={`w-2.5 h-2.5 rounded-full mt-1 shrink-0 ${st.dot}`} />
+                                          <div>
+                                            <span className="font-semibold text-slate-900">
+                                              {ev.startDate.slice(8)}
+                                              {ev.endDate !== ev.startDate ? `–${ev.endDate.slice(8)}` : ''}:
+                                            </span>{' '}
+                                            <span className="text-slate-700">{ev.title}</span>
+                                            <span className={`ml-1.5 inline-block text-[10px] px-1.5 py-0.5 rounded-full border ${st.badge}`}>
+                                              {st.label}
+                                            </span>
+                                          </div>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
                           </div>
                         );
                       })}
