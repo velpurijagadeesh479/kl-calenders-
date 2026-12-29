@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   Calendar, Search, LayoutGrid, GitCommit, Download,
   GraduationCap, Clock, ChevronLeft, ChevronRight,
-  Bell, BookOpen, FileText, Columns3
+  Bell, BookOpen, FileText
 } from 'lucide-react';
 import { OFFICIAL_CALENDARS, CATEGORY_STYLES, flattenEvents } from './data/calendars.js';
 
@@ -17,10 +17,10 @@ function formatDate(d) {
 }
 
 function formatCategoryLabel(label) {
-  return label
-    .replace(/\bFirst Year\b/g, 'I Year')
-    .replace(/\bSecond Year\b/g, 'II Year')
-    .replace(/\bThird & Fourth Year\b/g, 'III & IV Year');
+  return (label || '')
+    .replace(/\bFirst Year\b/gi, 'I')
+    .replace(/\bSecond Year\b/gi, 'II')
+    .replace(/\bThird & Fourth Year\b/gi, 'III & IV');
 }
 
 function monthLabel(ym) {
@@ -207,7 +207,7 @@ export default function App() {
                           <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                             isOrange ? 'bg-orange-50 text-orange-500' : 'bg-emerald-50 text-emerald-600'
                           }`}>
-                            <Columns3 className="w-5 h-5" />
+                            <Calendar className="w-5 h-5" />
                           </div>
                           <div>
                             <h3 className="font-bold text-slate-900 leading-snug">{formatCategoryLabel(cal.categoryLabel)}</h3>
