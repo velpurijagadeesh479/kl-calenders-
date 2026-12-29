@@ -361,7 +361,18 @@ export default function App() {
                     className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20"
                   />
                 </div>
-                <select value={monthFilter} onChange={(e) => setMonthFilter(e.target.value)} className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg">
+                <select
+                  value={monthFilter}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setMonthFilter(val);
+                    if (val !== 'All Months') {
+                      const [y, m] = val.split('-');
+                      setActiveMonth({ year: Number(y), month: Number(m) - 1 });
+                    }
+                  }}
+                  className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg"
+                >
                   {MONTHS.map((m) => (
                     <option key={m} value={m}>{monthLabel(m)}</option>
                   ))}
