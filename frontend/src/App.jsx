@@ -31,11 +31,12 @@ export default function App() {
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [monthFilter, setMonthFilter] = useState('All Months');
   const [search, setSearch] = useState('');
-  const [viewMode, setViewMode] = useState('list'); // list | month | timeline
-  const [activeMonth, setActiveMonth] = useState({ year: 2026, month: 7 }); // August 2026
+  const [viewMode, setViewMode] = useState('month'); // month | list | timeline
+  const [activeMonth, setActiveMonth] = useState({ year: 2026, month: 6 }); // July 2026
 
   const showAdmin = activePage === 'admin';
   const showCalendar = activePage === 'calendar';
+  const showTimetable = activePage === 'timetable';
   const setShowAdmin = (val) => setActivePage(val ? 'admin' : 'dashboard');
 
   const visibleCalendars = useMemo(() => {
@@ -111,11 +112,11 @@ export default function App() {
               { key: 'B.TECH', label: 'B.Tech' },
               { key: 'M.TECH', label: 'M.Tech' }
             ].map((tab) => {
-              const active = !showAdmin && programFilter === tab.key;
+              const active = !showAdmin && !showTimetable && programFilter === tab.key;
               return (
                 <button
                   key={tab.key}
-                  onClick={() => { setShowAdmin(false); setProgramFilter(tab.key); }}
+                  onClick={() => { setActivePage('dashboard'); setProgramFilter(tab.key); }}
                   className={`px-4 py-1.5 rounded-lg transition ${
                     active
                       ? 'bg-white/25 border border-white/40 text-white shadow-sm'
@@ -126,6 +127,16 @@ export default function App() {
                 </button>
               );
             })}
+            <button
+              onClick={() => setActivePage('timetable')}
+              className={`px-4 py-1.5 rounded-lg transition ${
+                showTimetable
+                  ? 'bg-white/25 border border-white/40 text-white shadow-sm'
+                  : 'text-white/90 hover:bg-white/10'
+              }`}
+            >
+              Timetable
+            </button>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -153,6 +164,32 @@ export default function App() {
       {showAdmin ? (
         <main className="flex-1">
           <AdminDashboard onClose={() => setShowAdmin(false)} calendars={OFFICIAL_CALENDARS} />
+        </main>
+      ) : showTimetable ? (
+        <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+          <div className="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+            <div className="h-1 bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#F59E0B]" />
+            <div className="p-6 sm:p-8 text-center">
+              <h2 className="text-2xl font-bold text-slate-900 mb-2">Class Timetable</h2>
+              <p className="text-sm text-slate-500 max-w-xl mx-auto mb-6">
+                No timetable PDF has been uploaded yet. Since this portal displays only official PDF data, please upload your department timetable PDF via the Admin Dashboard or provide it to populate your weekly schedule.
+              </p>
+              <div className="flex justify-center gap-3">
+                <button
+                  onClick={() => setActivePage('dashboard')}
+                  className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  Back to Dashboard
+                </button>
+                <button
+                  onClick={() => setActivePage('admin')}
+                  className="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700"
+                >
+                  Open Admin Upload
+                </button>
+              </div>
+            </div>
+          </div>
         </main>
       ) : (
         <main className="flex-1 pb-12">
