@@ -75,12 +75,6 @@ export default function App() {
   }, [allEvents, semesterFilter, categoryFilter, monthFilter, search]);
 
   const downloadPdf = (cal = selectedCalendar) => {
-    const win = window.open('', '_blank', 'width=1200,height=850');
-    if (!win) {
-      window.print();
-      return;
-    }
-
     const COLOR_MAP = {
       COMMENCEMENT: { bg: '#d1fae5', text: '#065f46', border: '#a7f3d0', dot: '#10b981', label: 'Commencement' },
       COMPLETION: { bg: '#e2e8f0', text: '#1e293b', border: '#cbd5e1', dot: '#475569', label: 'Completion' },
@@ -153,7 +147,22 @@ export default function App() {
       })
       .join('');
 
-    win.document.write(`<!doctype html><html><head><title>${cal.title}</title>
+    const existing = document.getElementById('klu-pdf-frame');
+    if (existing) existing.remove();
+
+    const iframe = document.createElement('iframe');
+    iframe.id = 'klu-pdf-frame';
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(`<!doctype html><html><head><title>${cal.title}</title>
       <style>
         @page{size:landscape;margin:10mm}
         *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
@@ -181,9 +190,14 @@ export default function App() {
       <div class="meta">${cal.programLabel} · ${cal.regulation} · A.Y. ${cal.academicYear} · Source: ${cal.sourcePdf}</div>
       <div class="legend">${legendHtml}</div>
       <div class="months">${monthsHtml}</div>
-      <script>window.onload=function(){window.print();};</script>
       </body></html>`);
-    win.document.close();
+    doc.close();
+
+    setTimeout(() => {
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
+      setTimeout(() => iframe.remove(), 1000);
+    }, 200);
   };
   const downloadJson = downloadPdf;
 
