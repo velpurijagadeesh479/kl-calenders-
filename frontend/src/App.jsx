@@ -74,15 +74,53 @@ export default function App() {
     });
   }, [allEvents, semesterFilter, categoryFilter, monthFilter, search]);
 
-  const downloadJson = (cal = selectedCalendar) => {
-    const blob = new Blob([JSON.stringify(cal, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${cal.id}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const downloadPdf = (cal = selectedCalendar) => {
+    const win = window.open('', '_blank', 'width=900,height=700');
+    if (!win) {
+      window.print();
+      return;
+    }
+    const rows = (cal.semesters || [])
+      .map(
+        (sem) => `
+        <h2>${sem.name}</h2>
+        <table>
+          <thead><tr><th>Start Date</th><th>End Date</th><th>Event</th><th>Category</th></tr></thead>
+          <tbody>
+            ${(sem.events || [])
+              .map(
+                (ev) => `<tr>
+                  <td>${formatDate(ev.startDate)}</td>
+                  <td>${formatDate(ev.endDate)}</td>
+                  <td><strong>${ev.title}</strong>${ev.description && ev.description !== ev.title ? `<br/><small>${ev.description}</small>` : ''}</td>
+                  <td>${(CATEGORY_STYLES[ev.category]?.label) || ev.category}</td>
+                </tr>`
+              )
+              .join('')}
+          </tbody>
+        </table>`
+      )
+      .join('');
+
+    win.document.write(`<!doctype html><html><head><title>${cal.title}</title>
+      <style>
+        body{font-family:Inter,Arial,sans-serif;padding:28px;color:#0f172a}
+        h1{font-size:20px;margin:0 0 4px}
+        .meta{color:#64748b;font-size:12px;margin-bottom:20px}
+        h2{font-size:15px;margin:20px 0 8px;color:#1d4ed8;border-bottom:1px solid #cbd5e1;padding-bottom:4px}
+        table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px}
+        th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;vertical-align:top}
+        th{background:#f1f5f9;font-weight:600}
+        small{color:#64748b}
+      </style></head><body>
+      <h1>${cal.title}</h1>
+      <div class="meta">${cal.programLabel} · ${cal.regulation} · A.Y. ${cal.academicYear} · Source: ${cal.sourcePdf}</div>
+      ${rows}
+      <script>window.onload=function(){window.print();};</script>
+      </body></html>`);
+    win.document.close();
   };
+  const downloadJson = downloadPdf;
 
   const monthsToShow = useMemo(() => {
     if (monthFilter !== 'All Months') {
@@ -445,14 +483,14 @@ export default function App() {
                                 </button>
                               ) : <div />}
                             </div>
-                            <div className={`grid gap-6 ${monthsToShow.length === 1 ? 'md:grid-cols-[2fr_1fr]' : 'grid-cols-1'}`}>
+                            <div className={`grid gap-6 ${monthsToShow.length === 1 ? 'md:grid-cols-[1.4fr_1fr]' : 'grid-cols-1'}`}>
                               <div>
-                                <div className="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-slate-500 mb-2">
+                                <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-slate-500 mb-2">
                                   {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <div key={d}>{d}</div>)}
                                 </div>
-                                <div className="grid grid-cols-7 gap-2">
+                                <div className="grid grid-cols-7 gap-1.5">
                                   {cells.map((cell, i) => {
-                                    if (!cell) return <div key={i} className="h-16" />;
+                                    if (!cell) return <div key={i} className="h-12" />;
                                     const primary = [...cell.events].sort((a, b) =>
                                       a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0
                                     )[0];
@@ -462,7 +500,7 @@ export default function App() {
                                       <div
                                         key={i}
                                         title={tooltip || undefined}
-                                        className={`h-16 flex items-center justify-center rounded-xl text-base font-medium border ${
+                                        className={`h-12 flex items-center justify-center rounded-lg text-sm font-medium border ${
                                           st ? `${st.badge} font-bold cursor-help` : 'bg-white border-slate-100 text-slate-700'
                                         }`}
                                       >
