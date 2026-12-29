@@ -30,8 +30,14 @@ function monthLabel(ym) {
 }
 
 export default function App() {
-  const now = new Date();
-  const currentYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const todayIstIso = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+  const [istYear, istMonth] = todayIstIso.split('-').map(Number);
+  const currentYm = `${istYear}-${String(istMonth).padStart(2, '0')}`;
   const defaultMonth = MONTHS.includes(currentYm) ? currentYm : 'All Months';
 
   const [activePage, setActivePage] = useState('dashboard'); // dashboard | calendar
@@ -42,7 +48,7 @@ export default function App() {
   const [monthFilter, setMonthFilter] = useState(defaultMonth);
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState('month'); // month | timeline
-  const [activeMonth, setActiveMonth] = useState({ year: now.getFullYear(), month: now.getMonth() });
+  const [activeMonth, setActiveMonth] = useState({ year: istYear, month: istMonth - 1 });
   const [downloadModalCal, setDownloadModalCal] = useState(null);
 
   const showAdmin = activePage === 'admin';
@@ -683,16 +689,22 @@ export default function App() {
                                     const st = primary ? CATEGORY_STYLES[primary.category] || CATEGORY_STYLES.ACADEMIC_EVENT : null;
                                     const tooltip = sortedEvents.map((e) => e.title).join('\n');
                                     const uniqueDots = [...new Set(sortedEvents.map((e) => (CATEGORY_STYLES[e.category] || CATEGORY_STYLES.ACADEMIC_EVENT).dot))];
+                                    const isToday = cell.iso === todayIstIso;
                                     return (
                                       <div
                                         key={i}
-                                        title={tooltip || undefined}
-                                        className={`h-12 flex flex-col items-center justify-center rounded-lg text-sm font-medium border ${
+                                        title={(isToday ? 'Today (IST)\n' : '') + (tooltip || '') || undefined}
+                                        className={`relative h-12 flex flex-col items-center justify-center rounded-lg text-sm font-medium border ${
                                           st ? `${st.badge} font-bold cursor-help` : 'bg-white border-slate-100 text-slate-700'
-                                        }`}
+                                        } ${isToday ? 'ring-2 ring-[#2563EB] ring-offset-1 font-extrabold' : ''}`}
                                       >
                                         <span>{cell.day}</span>
-                                        {uniqueDots.length > 1 && (
+                                        {isToday && (
+                                          <span className="text-[8px] font-bold uppercase leading-none text-[#2563EB]">
+                                            Today
+                                          </span>
+                                        )}
+                                        {!isToday && uniqueDots.length > 1 && (
                                           <span className="flex gap-0.5 mt-0.5">
                                             {uniqueDots.slice(0, 4).map((dot, di) => (
                                               <span key={di} className={`w-1.5 h-1.5 rounded-full ${dot}`} />
@@ -743,20 +755,73 @@ export default function App() {
                 )}
 
                 {viewMode === 'timeline' && (
-                  <div className="relative pl-6 border-l-2 border-blue-100 space-y-5">
-                    {filteredEvents.map((ev) => {
-                      const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
-                      return (
-                        <div key={ev.id} className="relative">
-                          <span className={`absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full ring-4 ring-white ${st.dot}`} />
-                          <div className="text-xs font-semibold text-[#2563EB]">
-                            {ev.startDate === ev.endDate ? formatDate(ev.startDate) : `${formatDate(ev.startDate)} – ${formatDate(ev.endDate)}`}
-                          </div>
-                          <div className="font-semibold text-slate-900 mt-0.5">{ev.title}</div>
-                          <div className="text-xs text-slate-500">{ev.semesterName} • {st.label}</div>
-                        </div>
-                      );
-                    })}
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-xl bg-blue-50 border border-blue-200 text-xs">
+                      <span className="font-semibold text-[#1D4ED8] flex items-center gap-2">
+                        <Clock className="w-4 h-4" /> Today (IST): {formatDate(todayIstIso)}
+                      </span>
+                      <span className="text-slate-600">Timezone: Asia/Kolkata (UTC+05:30)</span>
+                    </div>
+
+                    {filteredEvents.length === 0 ? (
+                      <p className="text-sm text-slate-500 py-8 text-center">No events match your filters.</p>
+                    ) : (
+                      <div className="relative pl-7 border-l-2 border-blue-200 space-y-4">
+                        {[...filteredEvents]
+                          .sort((a, b) => a.startDate.localeCompare(b.startDate))
+                          .map((ev) => {
+                            const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
+                            const isPast = ev.endDate < todayIstIso;
+                            const isOngoing = ev.startDate <= todayIstIso && ev.endDate >= todayIstIso;
+                            return (
+                              <div key={ev.id} className="relative">
+                                <span
+                                  className={`absolute -left-[35px] top-4 w-4 h-4 rounded-full ring-4 ring-white ${
+                                    isOngoing ? 'bg-[#2563EB] animate-pulse' : st.dot
+                                  }`}
+                                />
+                                <div
+                                  className={`p-4 rounded-2xl border transition shadow-sm ${
+                                    isOngoing
+                                      ? 'bg-blue-50/70 border-[#2563EB] ring-1 ring-[#2563EB]/20'
+                                      : isPast
+                                      ? 'bg-slate-50/80 border-slate-200 opacity-75'
+                                      : 'bg-white border-slate-200 hover:border-slate-300'
+                                  }`}
+                                >
+                                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${st.badge}`}>
+                                        {st.label}
+                                      </span>
+                                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                                        isOngoing
+                                          ? 'bg-[#2563EB] text-white'
+                                          : isPast
+                                          ? 'bg-slate-200 text-slate-600'
+                                          : 'bg-emerald-100 text-emerald-700'
+                                      }`}>
+                                        {isOngoing ? 'Today / Ongoing' : isPast ? 'Completed' : 'Upcoming'}
+                                      </span>
+                                    </div>
+                                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 px-2.5 py-1 rounded-lg">
+                                      <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
+                                      {ev.startDate === ev.endDate
+                                        ? formatDate(ev.startDate)
+                                        : `${formatDate(ev.startDate)} – ${formatDate(ev.endDate)}`}
+                                    </span>
+                                  </div>
+                                  <div className="font-bold text-slate-900 text-sm sm:text-base">{ev.title}</div>
+                                  <div className="text-xs text-slate-500 mt-1">
+                                    {ev.semesterName}
+                                    {ev.description && ev.description !== ev.title ? ` · ${ev.description}` : ''}
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
