@@ -1,0 +1,20 @@
+[
+  { "title": "Pongal Holidays (Bhogi, Sankranthi, Kanuma)", "startDate": "2027-01-11", "endDate": "2027-01-16", "category": "HOLIDAY", "description": "General Holiday: Bhogi (14th), Sankranthi (15th), Kanuma (16th)" },
+  { "title": "Republic Day", "startDate": "2027-01-26", "endDate": "2027-01-26", "category": "HOLIDAY", "description": "Social Service Activity: Flag hoisting attendance mandatory for faculty & staff; compulsory student participation in social work." },
+  { "title": "Maha Sivarathri", "startDate": "2027-03-06", "endDate": "2027-03-06", "category": "HOLIDAY", "description": "General Holiday" },
+  { "title": "Ramzan (Id-Ul-Fitr)", "startDate": "2027-03-10", "endDate": "2027-03-10", "category": "HOLIDAY", "description": "General Holiday" },
+  { "title": "Good Friday (Optional)", "startDate": "2027-03-26", "endDate": "2027-03-26", "category": "HOLIDAY", "description": "Optional Holiday" },
+  { "title": "Ugadi", "startDate": "2027-04-07", "endDate": "2027-04-07", "category": "HOLIDAY", "description": "General Holiday" },
+  { "title": "Dr. B. R. Ambedkar Jayanthi", "startDate": "2027-04-14", "endDate": "2027-04-14", "category": "HOLIDAY", "description": "General Holiday" },
+  { "title": "Sri Ramanavami", "startDate": "2027-04-15", "endDate": "2027-04-15", "category": "HOLIDAY", "description": "General Holiday" },
+  { "title": "Eid al-Adha (Bakrid) (Optional)", "startDate": "2027-05-17", "endDate": "2027-05-17", "category": "HOLIDAY", "description": "Optional Holiday" },
+  { "title": "Varalakshmi Vratham", "startDate": "2027-08-13", "endDate": "2027-08-13", "category": "HOLIDAY", "description": "General Holiday" },
+  { "title": "Independence Day", "startDate": "2027-08-15", "endDate": "2027-08-15", "category": "HOLIDAY", "description": "Social Service Activity: Flag hoisting attendance mandatory for faculty & staff; compulsory student participation in social work." },
+  { "title": "Krishnashtami", "startDate": "2027-08-24", "endDate": "2027-08-24", "category": "HOLIDAY", "description": "General Holiday" },
+  { "title": "Vinayaka Chavithi", "startDate": "2027-09-04", "endDate": "2027-09-04", "category": "HOLIDAY", "description": "General Holiday" },
+  { "title": "Gandhi Jayanthi", "startDate": "2027-10-02", "endDate": "2027-10-02", "category": "HOLIDAY", "description": "Social Service Activity: Attendance mandatory for faculty & staff; compulsory student participation in social work and swachatta campaign." },
+  { "title": "Dussehra Vacation (Durgashtami, Maharnavami, Vijaya Dasami)", "startDate": "2027-10-04", "endDate": "2027-10-09", "category": "HOLIDAY", "description": "General Holiday: Durgashtami (7th), Maharnavami (8th), Vijaya Dasami (9th)" },
+  { "title": "Deepavali", "startDate": "2027-10-29", "endDate": "2027-10-29", "category": "HOLIDAY", "description": "General Holiday" },
+  { "title": "The day after Deepavali (tentative)", "startDate": "2027-10-30", "endDate": "2027-10-30", "category": "HOLIDAY", "description": "General Holiday (tentative)" },
+  { "title": "Christmas", "startDate": "2027-12-25", "endDate": "2027-12-25", "category": "HOLIDAY", "description": "General Holiday" }
+]

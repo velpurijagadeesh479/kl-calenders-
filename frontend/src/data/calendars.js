@@ -5,6 +5,7 @@ import btechSecondTrimester from '../../../calendar-data/btech/second-year/try-s
 import btechThirdFourth from '../../../calendar-data/btech/third-year/regular-2026-27.json';
 import mtechFirstYear from '../../../calendar-data/mtech/first-year/trimester-2026-27.json';
 import mtechSecondYear from '../../../calendar-data/mtech/second-year/regular-2026-27.json';
+import holidays2027 from '../../../calendar-data/holidays-2027.json';
 
 export const OFFICIAL_CALENDARS = [
   btechFirstYear,
@@ -29,7 +30,7 @@ export const CATEGORY_STYLES = {
 
 export function flattenEvents(calendar) {
   if (!calendar) return [];
-  return (calendar.semesters || []).flatMap((sem) =>
+  const base = (calendar.semesters || []).flatMap((sem) =>
     (sem.events || []).map((ev, idx) => ({
       ...ev,
       id: `${calendar.id}-${sem.code}-${idx}`,
@@ -39,4 +40,13 @@ export function flattenEvents(calendar) {
       calendarTitle: calendar.title
     }))
   );
+  const hols = holidays2027.map((h, idx) => ({
+    ...h,
+    id: `${calendar.id}-hol-2027-${idx}`,
+    semesterCode: 'HOLIDAY-2027',
+    semesterName: 'Public Holidays 2027',
+    calendarId: calendar.id,
+    calendarTitle: calendar.title
+  }));
+  return [...base, ...hols];
 }
