@@ -164,27 +164,27 @@ export default function App() {
     doc.open();
     doc.write(`<!doctype html><html><head><title>${cal.title}</title>
       <style>
-        @page{size:landscape;margin:10mm}
+        @page{size:landscape;margin:14mm}
         *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
-        body{font-family:Inter,Arial,sans-serif;margin:0;padding:18px;color:#0f172a;background:#fff}
-        h1{font-size:18px;margin:0 0 2px}
-        .meta{color:#64748b;font-size:11px;margin-bottom:10px}
-        .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-        .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:600;border:1px solid}
+        body{font-family:Inter,Arial,sans-serif;margin:0;padding:22px;color:#0f172a;background:#fff}
+        h1{font-size:20px;margin:0 0 6px}
+        .meta{color:#64748b;font-size:11px;margin-bottom:14px}
+        .legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+        .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:10px;font-weight:600;border:1px solid}
         .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0}
-        .months{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-        .card{border:1px solid #e2e8f0;border-radius:10px;padding:10px;break-inside:avoid}
-        .card h3{font-size:13px;margin:0 0 6px;text-align:center}
-        .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-        .dow{font-size:9px;color:#64748b;text-align:center;font-weight:600;margin-bottom:3px}
-        .cell{height:24px;display:flex;align-items:center;justify-content:center;font-size:10px;border-radius:4px;border:1px solid #f1f5f9}
+        .months{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+        .card{border:1px solid #e2e8f0;border-radius:12px;padding:14px;break-inside:avoid;margin-bottom:6px}
+        .card h3{font-size:14px;margin:0 0 10px;text-align:center}
+        .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+        .dow{font-size:9.5px;color:#64748b;text-align:center;font-weight:600;margin-bottom:5px}
+        .cell{height:28px;display:flex;align-items:center;justify-content:center;font-size:10.5px;border-radius:5px;border:1px solid #f1f5f9}
         .cell.empty{border-color:transparent}
         .cell.active{font-weight:700}
-        .ev-box{margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9}
-        .ev-head{font-size:8.5px;font-weight:700;color:#64748b;letter-spacing:.03em;margin-bottom:4px}
-        .ev{display:flex;align-items:flex-start;gap:5px;font-size:9px;line-height:1.3;margin-bottom:3px}
-        .ev .dot{margin-top:3px;width:6px;height:6px}
-        .tag{display:inline-block;margin-left:4px;padding:0 5px;border-radius:999px;font-size:8px;border:1px solid}
+        .ev-box{margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0}
+        .ev-head{font-size:9px;font-weight:700;color:#64748b;letter-spacing:.04em;margin-bottom:6px}
+        .ev{display:flex;align-items:flex-start;gap:6px;font-size:9.5px;line-height:1.45;margin-bottom:5px}
+        .ev .dot{margin-top:4px;width:6px;height:6px}
+        .tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-size:8px;border:1px solid}
       </style></head><body>
       <h1>${cal.title}</h1>
       <div class="meta">${cal.programLabel} · ${cal.regulation} · A.Y. ${cal.academicYear} · Source: ${cal.sourcePdf}</div>
