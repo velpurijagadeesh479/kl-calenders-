@@ -1,0 +1,67 @@
+{
+  "id": "btech-second-year-lateral-entry-2026-27",
+  "title": "A.Y 2026-27 Lateral Entry II B.Tech Programs Academic Calendar",
+  "academicYear": "2026-27",
+  "program": "B.TECH",
+  "programLabel": "B.Tech",
+  "category": "second-year-btech",
+  "categoryLabel": "Second Year - B.Tech (Lateral Entry)",
+  "regulation": "Lateral Entry",
+  "sourcePdf": "A.Y 2026-27 Lateral Entry II B.Tech Programs Academic Calendar.pdf",
+  "status": "PUBLISHED",
+  "version": "1.0.0",
+  "semesters": [
+    {
+      "name": "2026-27 Odd Semester",
+      "code": "ODD",
+      "events": [
+        { "title": "Odd Sem-Orientation & Registrations", "startDate": "2026-08-03", "endDate": "2026-08-08", "category": "REGISTRATION", "description": "Odd Sem-Orientation & Registrations" },
+        { "title": "Commencement of Classwork", "startDate": "2026-08-10", "endDate": "2026-08-10", "category": "COMMENCEMENT", "description": "Odd Sem Key Date: Commencement of Classwork" },
+        { "title": "SEM IN-1 Exams", "startDate": "2026-09-17", "endDate": "2026-09-19", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-1 Exams" },
+        { "title": "Last Date to Request Re-Check for Sem-In 1 Exams", "startDate": "2026-09-24", "endDate": "2026-09-24", "category": "DEADLINE", "description": "Odd Sem Key Date: Last Date to Request Re-Check for Sem-In 1 Exams" },
+        { "title": "Techno-Management Immersion Week", "startDate": "2026-10-30", "endDate": "2026-10-31", "category": "ACADEMIC_EVENT", "description": "Techno-Management Immersion Week" },
+        { "title": "SEM IN-2 Exams", "startDate": "2026-11-02", "endDate": "2026-11-04", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-2 Exams" },
+        { "title": "Last Date to Request Re-Check for Sem-In 2 Exams", "startDate": "2026-11-11", "endDate": "2026-11-11", "category": "DEADLINE", "description": "Odd Sem Key Date: Last Date to Request Re-Check for Sem-In 2 Exams" },
+        { "title": "Last Date to Pay End Exam Fee", "startDate": "2026-11-21", "endDate": "2026-11-21", "category": "DEADLINE", "description": "Odd Sem Key Date: Last Date to Pay End Exam Fee" },
+        { "title": "Lab In Sem Exams", "startDate": "2026-11-23", "endDate": "2026-11-28", "category": "EXAMINATION", "description": "LAB Examinations: Lab In Sem Exams" },
+        { "title": "Last Instruction Day", "startDate": "2026-12-04", "endDate": "2026-12-04", "category": "COMPLETION", "description": "Odd Sem Key Date: Last Instruction Day" },
+        { "title": "Declaration of Detention List", "startDate": "2026-12-05", "endDate": "2026-12-05", "category": "DEADLINE", "description": "Odd Sem Key Date: Declaration of Detention List" },
+        { "title": "SEM End Theory & Lab Exams", "startDate": "2026-12-07", "endDate": "2026-12-19", "category": "EXAMINATION", "description": "SEM END Examinations: SEM End Theory & Lab Exams" }
+      ]
+    },
+    {
+      "name": "2026-27 Even Semester",
+      "code": "EVEN",
+      "events": [
+        { "title": "Even Sem-Orientation & Registrations", "startDate": "2026-12-03", "endDate": "2026-12-05", "category": "REGISTRATION", "description": "Even Sem-Orientation & Registrations" },
+        { "title": "Commencement of Classwork", "startDate": "2026-12-22", "endDate": "2026-12-22", "category": "COMMENCEMENT", "description": "Even Sem Key Date: Commencement of Classwork" },
+        { "title": "SEM IN-1 Exams", "startDate": "2027-02-01", "endDate": "2027-02-03", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-1 Exams" },
+        { "title": "Last Date to Request Re-Check for Sem-In 1 Exams", "startDate": "2027-02-10", "endDate": "2027-02-10", "category": "DEADLINE", "description": "Even Sem Key Date: Last Date to Request Re-Check for Sem-In 1 Exams" },
+        { "title": "SEM IN-2 Exams", "startDate": "2027-03-11", "endDate": "2027-03-13", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-2 Exams" },
+        { "title": "Cultural Immersion Week", "startDate": "2027-03-12", "endDate": "2027-03-13", "category": "ACADEMIC_EVENT", "description": "Cultural Immersion Week" },
+        { "title": "Last Date to Request Re-Check for Sem-In 2 Exams", "startDate": "2027-03-18", "endDate": "2027-03-18", "category": "DEADLINE", "description": "Even Sem Key Date: Last Date to Request Re-Check for Sem-In 2 Exams" },
+        { "title": "Lab In Sem Exams", "startDate": "2027-03-22", "endDate": "2027-03-27", "category": "EXAMINATION", "description": "LAB Examinations: Lab In Sem Exams" },
+        { "title": "Last Date to Pay End Exam Fee", "startDate": "2027-03-27", "endDate": "2027-03-27", "category": "DEADLINE", "description": "Even Sem Key Date: Last Date to Pay End Exam Fee" },
+        { "title": "Last Instruction Day", "startDate": "2027-04-08", "endDate": "2027-04-08", "category": "COMPLETION", "description": "Even Sem Key Date: Last Instruction Day" },
+        { "title": "Declaration of Detention List", "startDate": "2027-04-09", "endDate": "2027-04-09", "category": "DEADLINE", "description": "Even Sem Key Date: Declaration of Detention List" },
+        { "title": "SEM End Theory & Lab Exams", "startDate": "2027-04-12", "endDate": "2027-04-25", "category": "EXAMINATION", "description": "SEM END Examinations: SEM End Theory & Lab Exams" }
+      ]
+    },
+    {
+      "name": "2026-27 Summer Term",
+      "code": "SUMMER",
+      "events": [
+        { "title": "4-Week Summer Technical Internship", "startDate": "2027-05-03", "endDate": "2027-05-30", "category": "ACADEMIC_EVENT", "description": "4-Week Summer Technical Internship" },
+        { "title": "Summer Term Orientation & Registrations", "startDate": "2027-05-28", "endDate": "2027-05-29", "category": "REGISTRATION", "description": "Summer Term Orientation & Registrations" },
+        { "title": "Commencement of Summer Term Classwork", "startDate": "2027-05-31", "endDate": "2027-05-31", "category": "COMMENCEMENT", "description": "Summer Term Key Date: Commencement of Summer Term Classwork" },
+        { "title": "SEM IN-1 Exams", "startDate": "2027-06-14", "endDate": "2027-06-15", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-1 Exams" },
+        { "title": "Lab In Sem Exams", "startDate": "2027-06-18", "endDate": "2027-06-19", "category": "EXAMINATION", "description": "LAB Examinations: Lab In Sem Exams" },
+        { "title": "2027-28 ODD Semester Registrations", "startDate": "2027-06-28", "endDate": "2027-07-03", "category": "REGISTRATION", "description": "2027-28 ODD Semester Registrations" },
+        { "title": "Summer Term Last Instruction Day", "startDate": "2027-07-03", "endDate": "2027-07-03", "category": "COMPLETION", "description": "Summer Term Key Date: Summer Term Last Instruction Day" },
+        { "title": "SEM IN-2 Exams", "startDate": "2027-07-05", "endDate": "2027-07-06", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-2 Exams" },
+        { "title": "SEM End Theory & Lab Exams", "startDate": "2027-07-08", "endDate": "2027-07-10", "category": "EXAMINATION", "description": "SEM END Examinations: SEM End Theory & Lab Exams" },
+        { "title": "2027-28 Academic Year Commencement", "startDate": "2027-07-13", "endDate": "2027-07-13", "category": "COMMENCEMENT", "description": "2027-28 Academic Year Commencement" }
+      ]
+    }
+  ]
+}

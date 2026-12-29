@@ -1,0 +1,56 @@
+{
+  "id": "mtech-second-year-regular-2026-27",
+  "title": "A.Y 2026-27 M.Tech Program II Year - Academic Calendar",
+  "academicYear": "2026-27",
+  "program": "M.TECH",
+  "programLabel": "M.Tech",
+  "category": "mtech-second-year",
+  "categoryLabel": "Second Year - M.Tech",
+  "regulation": "Regular",
+  "sourcePdf": "A.Y 2026-27 M.Tech Program II Year - Academic Calendar.pdf",
+  "status": "PUBLISHED",
+  "version": "1.0.0",
+  "semesters": [
+    {
+      "name": "2026-27 Odd Semester",
+      "code": "ODD",
+      "events": [
+        { "title": "Odd Sem-Orientation & Registrations", "startDate": "2026-07-06", "endDate": "2026-07-11", "category": "REGISTRATION", "description": "Odd Sem-Orientation & Registrations" },
+        { "title": "Commencement of Classwork", "startDate": "2026-07-17", "endDate": "2026-07-17", "category": "COMMENCEMENT", "description": "Commencement of Classwork" },
+        { "title": "Project Review-1", "startDate": "2026-08-17", "endDate": "2026-08-19", "category": "ASSIGNMENT", "description": "Project Review-1" },
+        { "title": "SEM IN-1 Exams", "startDate": "2026-08-31", "endDate": "2026-09-05", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-1 Exams" },
+        { "title": "Last Date to Request Re-Check for Sem-In 1 Exams", "startDate": "2026-09-11", "endDate": "2026-09-11", "category": "DEADLINE", "description": "Last Date to Request Re-Check for Sem-In 1 Exams" },
+        { "title": "Project Review-2", "startDate": "2026-09-21", "endDate": "2026-09-23", "category": "ASSIGNMENT", "description": "Project Review-2" },
+        { "title": "Techno-Management Immersion Week", "startDate": "2026-10-08", "endDate": "2026-10-10", "category": "ACADEMIC_EVENT", "description": "Techno-Management Immersion Week" },
+        { "title": "Lab Exams", "startDate": "2026-10-12", "endDate": "2026-10-17", "category": "EXAMINATION", "description": "LAB Examinations: Lab Exams" },
+        { "title": "Project Review-3", "startDate": "2026-10-29", "endDate": "2026-10-31", "category": "ASSIGNMENT", "description": "Project Review-3" },
+        { "title": "Last Date to Pay End Exam Fee", "startDate": "2026-10-31", "endDate": "2026-10-31", "category": "DEADLINE", "description": "Last Date to Pay End Exam Fee" },
+        { "title": "SEM IN-2 Exams", "startDate": "2026-11-09", "endDate": "2026-11-14", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-2 Exams" },
+        { "title": "Last Instruction Day", "startDate": "2026-11-12", "endDate": "2026-11-12", "category": "COMPLETION", "description": "Last Instruction Day" },
+        { "title": "Declaration of Detention List", "startDate": "2026-11-13", "endDate": "2026-11-13", "category": "DEADLINE", "description": "Declaration of Detention List" },
+        { "title": "SEM End Theory & Lab Exams", "startDate": "2026-11-16", "endDate": "2026-11-28", "category": "EXAMINATION", "description": "SEM END Examinations: SEM End Theory & Lab Exams" }
+      ]
+    },
+    {
+      "name": "2026-27 Even Semester",
+      "code": "EVEN",
+      "events": [
+        { "title": "Even Sem-Orientation & Registrations", "startDate": "2026-12-01", "endDate": "2026-12-05", "category": "REGISTRATION", "description": "Even Sem-Orientation & Registrations" },
+        { "title": "Commencement of Classwork", "startDate": "2026-12-22", "endDate": "2026-12-22", "category": "COMMENCEMENT", "description": "Commencement of Classwork" },
+        { "title": "Project Review-1", "startDate": "2027-01-18", "endDate": "2027-01-20", "category": "ASSIGNMENT", "description": "Project Review-1" },
+        { "title": "SEM IN-1 Exams", "startDate": "2027-02-01", "endDate": "2027-02-06", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-1 Exams" },
+        { "title": "Last Date to Request Re-Check for Sem-In 1 Exams", "startDate": "2027-02-12", "endDate": "2027-02-12", "category": "DEADLINE", "description": "Last Date to Request Re-Check for Sem-In 1 Exams" },
+        { "title": "Project Review-2", "startDate": "2027-02-22", "endDate": "2027-02-24", "category": "ASSIGNMENT", "description": "Project Review-2" },
+        { "title": "Cultural Immersion Week", "startDate": "2027-03-04", "endDate": "2027-03-06", "category": "ACADEMIC_EVENT", "description": "Cultural Immersion Week" },
+        { "title": "Lab Exams", "startDate": "2027-03-08", "endDate": "2027-03-13", "category": "EXAMINATION", "description": "LAB Examinations: Lab Exams" },
+        { "title": "Project Review-3", "startDate": "2027-03-22", "endDate": "2027-03-24", "category": "ASSIGNMENT", "description": "Project Review-3" },
+        { "title": "Last Date to Pay End Exam Fee", "startDate": "2027-04-03", "endDate": "2027-04-03", "category": "DEADLINE", "description": "Last Date to Pay End Exam Fee" },
+        { "title": "SEM IN-2 Exams", "startDate": "2027-04-12", "endDate": "2027-04-17", "category": "EXAMINATION", "description": "SEM-IN Examinations: SEM IN-2 Exams" },
+        { "title": "Last Instruction Day", "startDate": "2027-04-14", "endDate": "2027-04-14", "category": "COMPLETION", "description": "Last Instruction Day" },
+        { "title": "Declaration of Detention List", "startDate": "2027-04-15", "endDate": "2027-04-15", "category": "DEADLINE", "description": "Declaration of Detention List" },
+        { "title": "SEM End Theory & Lab Exams", "startDate": "2027-04-19", "endDate": "2027-05-01", "category": "EXAMINATION", "description": "SEM END Examinations: SEM End Theory & Lab Exams" },
+        { "title": "2027-28 Academic Year Commencement", "startDate": "2027-07-13", "endDate": "2027-07-13", "category": "COMMENCEMENT", "description": "2027-28 Academic Year Commencement" }
+      ]
+    }
+  ]
+}

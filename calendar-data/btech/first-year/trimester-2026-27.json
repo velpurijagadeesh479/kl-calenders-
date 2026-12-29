@@ -1,0 +1,80 @@
+{
+  "id": "btech-first-year-trimester-2026-27",
+  "title": "Y26 I-B.Tech Trimester Program - Academic Calendar 2026-2027",
+  "academicYear": "2026-27",
+  "program": "B.TECH",
+  "programLabel": "B.Tech",
+  "category": "first-year",
+  "categoryLabel": "First Year - B.Tech (Y26 Trimester)",
+  "regulation": "Y26",
+  "sourcePdf": "Y26 I-B.Tech Trimester Program-Academic Calendar 2026-2027.pdf",
+  "status": "PUBLISHED",
+  "version": "1.0.0",
+  "semesters": [
+    {
+      "name": "2026-27 Trimester-1",
+      "code": "T1",
+      "events": [
+        { "title": "Reporting", "startDate": "2026-07-06", "endDate": "2026-07-08", "category": "ACADEMIC_EVENT", "description": "Reporting" },
+        { "title": "Induction Program", "startDate": "2026-07-10", "endDate": "2026-08-01", "category": "ACADEMIC_EVENT", "description": "Induction Program" },
+        { "title": "T1-Registrations", "startDate": "2026-07-27", "endDate": "2026-08-01", "category": "REGISTRATION", "description": "T1-Registrations" },
+        { "title": "Commencement of Classwork", "startDate": "2026-08-03", "endDate": "2026-08-03", "category": "COMMENCEMENT", "description": "T1 Key Date: Commencement of Classwork" },
+        { "title": "MID Term Exams Along With Class Work", "startDate": "2026-09-14", "endDate": "2026-09-19", "category": "EXAMINATION", "description": "SEM-IN Examinations: MID Term Exams Along With Class Work" },
+        { "title": "Last Date to Request Re-Check for MID TERM Exams", "startDate": "2026-09-24", "endDate": "2026-09-24", "category": "DEADLINE", "description": "T1 Key Date: Last Date to Request Re-Check for MID TERM Exams" },
+        { "title": "Last Date to Pay End Exam Fee", "startDate": "2026-10-03", "endDate": "2026-10-03", "category": "DEADLINE", "description": "T1 Key Date: Last Date to Pay End Exam Fee" },
+        { "title": "Term END Lab Exams Along with class work", "startDate": "2026-10-05", "endDate": "2026-10-10", "category": "EXAMINATION", "description": "LAB Examinations: Term END Lab Exams Along with class work" },
+        { "title": "Last Instruction Day", "startDate": "2026-10-14", "endDate": "2026-10-14", "category": "COMPLETION", "description": "T1 Key Date: Last Instruction Day" },
+        { "title": "Declaration of Detention List", "startDate": "2026-10-16", "endDate": "2026-10-16", "category": "DEADLINE", "description": "T1 Key Date: Declaration of Detention List" },
+        { "title": "SEM End Theory Exams+Hackathon", "startDate": "2026-10-26", "endDate": "2026-11-01", "category": "EXAMINATION", "description": "SEM END Examinations: SEM End Theory Exams+Hackathon" },
+        { "title": "Techno-Management Immersion Week", "startDate": "2026-10-30", "endDate": "2026-10-31", "category": "ACADEMIC_EVENT", "description": "Techno-Management Immersion Week" }
+      ]
+    },
+    {
+      "name": "2026-27 Trimester-2",
+      "code": "T2",
+      "events": [
+        { "title": "T2-Orientation & Registrations", "startDate": "2026-10-12", "endDate": "2026-10-14", "category": "REGISTRATION", "description": "T2-Orientation & Registrations" },
+        { "title": "Commencement of Classwork", "startDate": "2026-11-04", "endDate": "2026-11-04", "category": "COMMENCEMENT", "description": "T2 Key Date: Commencement of Classwork" },
+        { "title": "MID Term Exams Along With Class Work", "startDate": "2026-12-17", "endDate": "2026-12-23", "category": "EXAMINATION", "description": "SEM-IN Examinations: MID Term Exams Along With Class Work" },
+        { "title": "Last Date to Request Re-Check for MID TERM Exams", "startDate": "2026-12-26", "endDate": "2026-12-26", "category": "DEADLINE", "description": "T2 Key Date: Last Date to Request Re-Check for MID TERM Exams" },
+        { "title": "Last Date to Pay End Exam Fee", "startDate": "2027-01-09", "endDate": "2027-01-09", "category": "DEADLINE", "description": "T2 Key Date: Last Date to Pay End Exam Fee" },
+        { "title": "Term END Lab Exams Along with class work", "startDate": "2027-01-18", "endDate": "2027-01-23", "category": "EXAMINATION", "description": "LAB Examinations: Term END Lab Exams Along with class work" },
+        { "title": "Last Instruction Day", "startDate": "2027-01-27", "endDate": "2027-01-27", "category": "COMPLETION", "description": "T2 Key Date: Last Instruction Day" },
+        { "title": "Declaration of Detention List", "startDate": "2027-01-29", "endDate": "2027-01-29", "category": "DEADLINE", "description": "T2 Key Date: Declaration of Detention List" },
+        { "title": "SEM End Theory Exams+Hackathon", "startDate": "2027-02-01", "endDate": "2027-02-07", "category": "EXAMINATION", "description": "SEM END Examinations: SEM End Theory Exams+Hackathon" }
+      ]
+    },
+    {
+      "name": "2026-27 Trimester-3",
+      "code": "T3",
+      "events": [
+        { "title": "T3-Orientation & Registrations", "startDate": "2027-01-21", "endDate": "2027-01-22", "category": "REGISTRATION", "description": "T3-Orientation & Registrations" },
+        { "title": "Commencement of Classwork", "startDate": "2027-02-09", "endDate": "2027-02-09", "category": "COMMENCEMENT", "description": "T3 Key Date: Commencement of Classwork" },
+        { "title": "Cultural Immersion Week", "startDate": "2027-03-12", "endDate": "2027-03-13", "category": "ACADEMIC_EVENT", "description": "Cultural Immersion Week" },
+        { "title": "MID Term Exams Along With Class Work", "startDate": "2027-03-22", "endDate": "2027-03-27", "category": "EXAMINATION", "description": "SEM-IN Examinations: MID Term Exams Along With Class Work" },
+        { "title": "Last Date to Request Re-Check for MID TERM Exams", "startDate": "2027-03-31", "endDate": "2027-03-31", "category": "DEADLINE", "description": "T3 Key Date: Last Date to Request Re-Check for MID TERM Exams" },
+        { "title": "Last Date to Pay End Exam Fee", "startDate": "2027-04-10", "endDate": "2027-04-10", "category": "DEADLINE", "description": "T3 Key Date: Last Date to Pay End Exam Fee" },
+        { "title": "Term END Lab Exams Along with class work", "startDate": "2027-04-19", "endDate": "2027-04-24", "category": "EXAMINATION", "description": "LAB Examinations: Term END Lab Exams Along with class work" },
+        { "title": "Last Instruction Day", "startDate": "2027-04-28", "endDate": "2027-04-28", "category": "COMPLETION", "description": "T3 Key Date: Last Instruction Day" },
+        { "title": "Declaration of Detention List", "startDate": "2027-04-30", "endDate": "2027-04-30", "category": "DEADLINE", "description": "T3 Key Date: Declaration of Detention List" },
+        { "title": "SEM End Theory Exams+Hackathon", "startDate": "2027-05-03", "endDate": "2027-05-09", "category": "EXAMINATION", "description": "SEM END Examinations: SEM End Theory Exams+Hackathon" }
+      ]
+    },
+    {
+      "name": "2026-27 Summer Term",
+      "code": "SUMMER",
+      "events": [
+        { "title": "4-Week Summer Social Internship", "startDate": "2027-05-10", "endDate": "2027-06-05", "category": "ACADEMIC_EVENT", "description": "4-Week Summer Social Internship" },
+        { "title": "8-Week Summer Internship", "startDate": "2027-05-10", "endDate": "2027-07-03", "category": "ACADEMIC_EVENT", "description": "8-Week Summer Internship" },
+        { "title": "Summer Term Orientation & Registrations", "startDate": "2027-05-28", "endDate": "2027-05-29", "category": "REGISTRATION", "description": "Summer Term Orientation & Registrations" },
+        { "title": "Commencement of Summer Term Classwork", "startDate": "2027-05-31", "endDate": "2027-05-31", "category": "COMMENCEMENT", "description": "Summer Term Key Date: Commencement of Summer Term Classwork" },
+        { "title": "MID Term Exams Along with Class Work", "startDate": "2027-06-18", "endDate": "2027-06-19", "category": "EXAMINATION", "description": "SEM-IN Examinations: MID Term Exams Along with Class Work" },
+        { "title": "2027-28 ODD Semester Registrations", "startDate": "2027-06-28", "endDate": "2027-07-03", "category": "REGISTRATION", "description": "2027-28 ODD Semester Registrations" },
+        { "title": "Term END Lab Exams", "startDate": "2027-06-29", "endDate": "2027-06-30", "category": "EXAMINATION", "description": "LAB Examinations: Term END Lab Exams" },
+        { "title": "Last Instruction Day", "startDate": "2027-07-07", "endDate": "2027-07-07", "category": "COMPLETION", "description": "Summer Term Key Date: Last Instruction Day" },
+        { "title": "SEM End Theory Exams+Hackathon", "startDate": "2027-07-08", "endDate": "2027-07-11", "category": "EXAMINATION", "description": "SEM END Examinations: SEM End Theory Exams+Hackathon" },
+        { "title": "2027-28 Academic Year Commencement", "startDate": "2027-07-13", "endDate": "2027-07-13", "category": "COMMENCEMENT", "description": "2027-28 Academic Year Commencement" }
+      ]
+    }
+  ]
+}
