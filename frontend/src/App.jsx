@@ -351,7 +351,7 @@ export default function App() {
               </div>
 
               {/* Filters */}
-              <div className="p-4 bg-[#F8FAFC] border-b border-slate-100 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="p-4 bg-[#F8FAFC] border-b border-slate-100 grid sm:grid-cols-2 gap-3">
                 <div className="relative">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                   <input
@@ -361,18 +361,6 @@ export default function App() {
                     className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20"
                   />
                 </div>
-                <select value={semesterFilter} onChange={(e) => setSemesterFilter(e.target.value)} className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg">
-                  <option value="ALL">All Semesters / Terms</option>
-                  {selectedCalendar.semesters.map((s) => (
-                    <option key={s.code} value={s.code}>{s.name}</option>
-                  ))}
-                </select>
-                <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg">
-                  <option value="ALL">All Event Types</option>
-                  {Object.entries(CATEGORY_STYLES).map(([k, v]) => (
-                    <option key={k} value={k}>{v.label}</option>
-                  ))}
-                </select>
                 <select value={monthFilter} onChange={(e) => setMonthFilter(e.target.value)} className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg">
                   {MONTHS.map((m) => (
                     <option key={m} value={m}>{monthLabel(m)}</option>
