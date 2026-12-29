@@ -76,73 +76,110 @@ export default function App() {
 
   const downloadPdf = (cal = selectedCalendar) => {
     const COLOR_MAP = {
-      COMMENCEMENT: { bg: '#d1fae5', text: '#065f46', border: '#a7f3d0', dot: '#10b981', label: 'Commencement' },
-      COMPLETION: { bg: '#e2e8f0', text: '#1e293b', border: '#cbd5e1', dot: '#475569', label: 'Completion' },
-      EXAMINATION: { bg: '#ffe4e6', text: '#9f1239', border: '#fecdd3', dot: '#e11d48', label: 'Examination' },
-      REGISTRATION: { bg: '#dbeafe', text: '#1e40af', border: '#bfdbfe', dot: '#2563eb', label: 'Registration' },
-      DEADLINE: { bg: '#fef3c7', text: '#92400e', border: '#fde68a', dot: '#f59e0b', label: 'Deadline' },
-      ASSIGNMENT: { bg: '#ede9fe', text: '#5b21b6', border: '#ddd6fe', dot: '#7c3aed', label: 'Project Review' },
-      HOLIDAY: { bg: '#ccfbf1', text: '#115e59', border: '#99f6e4', dot: '#14b8a6', label: 'Holiday' },
-      ACADEMIC_EVENT: { bg: '#e0e7ff', text: '#3730a3', border: '#c7d2fe', dot: '#4f46e5', label: 'Academic Event' }
+      COMMENCEMENT: { bg: '#d9f99d', text: '#1a2e05', border: '#a3e635' },
+      COMPLETION: { bg: '#e2e8f0', text: '#0f172a', border: '#94a3b8' },
+      EXAMINATION: { bg: '#e17c7c', text: '#ffffff', border: '#be123c' },
+      REGISTRATION: { bg: '#fef08a', text: '#1e293b', border: '#eab308' },
+      DEADLINE: { bg: '#fde047', text: '#1e293b', border: '#ca8a04' },
+      ASSIGNMENT: { bg: '#ddd6fe', text: '#4c1d95', border: '#a78bfa' },
+      HOLIDAY: { bg: '#ccfbf1', text: '#115e59', border: '#5eead4' },
+      ACADEMIC_EVENT: { bg: '#fef08a', text: '#1e293b', border: '#eab308' }
     };
 
-    const events = flattenEvents(cal);
-    const monthKeys = new Set();
-    events.forEach((ev) => {
-      let cur = new Date(ev.startDate + 'T00:00:00');
-      const end = new Date(ev.endDate + 'T00:00:00');
-      while (cur <= end) {
-        monthKeys.add(`${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}`);
-        cur.setMonth(cur.getMonth() + 1);
-        cur.setDate(1);
-      }
-    });
+    const fmtShort = (d) =>
+      new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' }).replace(/ /g, '-');
 
-    const legendHtml = Object.values(COLOR_MAP)
-      .map(
-        (c) => `<span class="pill" style="background:${c.bg};color:${c.text};border-color:${c.border}">
-          <span class="dot" style="background:${c.dot}"></span>${c.label}
-        </span>`
-      )
-      .join('');
+    const semBlocks = (cal.semesters || [])
+      .map((sem) => {
+        const events = sem.events || [];
+        // Months covered by this semester
+        const mKeys = new Set();
+        events.forEach((ev) => {
+          let cur = new Date(ev.startDate + 'T00:00:00');
+          const end = new Date(ev.endDate + 'T00:00:00');
+          while (cur <= end) {
+            mKeys.add(`${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}`);
+            cur.setMonth(cur.getMonth() + 1);
+            cur.setDate(1);
+          }
+        });
+        const sortedMonths = [...mKeys].sort();
 
-    const monthsHtml = [...monthKeys]
-      .sort()
-      .map((ym) => {
-        const [y, m] = ym.split('-').map(Number);
-        const first = new Date(y, m - 1, 1);
-        const last = new Date(y, m, 0);
-        const title = first.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
-        let cells = '';
-        for (let i = 0; i < first.getDay(); i++) cells += `<div class="cell empty"></div>`;
-        for (let d = 1; d <= last.getDate(); d++) {
-          const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const dayEvents = events
-            .filter((ev) => ev.startDate <= iso && ev.endDate >= iso)
-            .sort((a, b) => (a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0));
-          const c = dayEvents[0] ? COLOR_MAP[dayEvents[0].category] || COLOR_MAP.ACADEMIC_EVENT : null;
-          cells += c
-            ? `<div class="cell active" style="background:${c.bg};color:${c.text};border-color:${c.border}">${d}</div>`
-            : `<div class="cell">${d}</div>`;
-        }
-        const mEvents = events.filter((ev) => ev.startDate.startsWith(ym) || ev.endDate.startsWith(ym));
-        const evList = mEvents
-          .map((ev) => {
-            const c = COLOR_MAP[ev.category] || COLOR_MAP.ACADEMIC_EVENT;
-            const range = ev.startDate === ev.endDate ? ev.startDate.slice(8) : `${ev.startDate.slice(8)}–${ev.endDate.slice(8)}`;
-            return `<div class="ev">
-              <span class="dot" style="background:${c.dot}"></span>
-              <span><strong>${range}:</strong> ${ev.title}
-                <span class="tag" style="background:${c.bg};color:${c.text};border-color:${c.border}">${c.label}</span>
-              </span>
+        const miniMonths = sortedMonths
+          .map((ym) => {
+            const [y, m] = ym.split('-').map(Number);
+            const first = new Date(y, m - 1, 1);
+            const last = new Date(y, m, 0);
+            const label = first.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+            let cells = '';
+            for (let i = 0; i < first.getDay(); i++) cells += `<td class="empty"></td>`;
+            let col = first.getDay();
+            let rowsHtml = '';
+            for (let d = 1; d <= last.getDate(); d++) {
+              const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+              const dayEv = events
+                .filter((ev) => ev.startDate <= iso && ev.endDate >= iso)
+                .sort((a, b) => (a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0))[0];
+              const isSun = col === 0;
+              const style = dayEv
+                ? `background:${(COLOR_MAP[dayEv.category] || COLOR_MAP.ACADEMIC_EVENT).bg};color:${(COLOR_MAP[dayEv.category] || COLOR_MAP.ACADEMIC_EVENT).text};font-weight:700`
+                : isSun
+                ? 'background:#f1f5f9;color:#475569'
+                : '';
+              cells += `<td style="${style}">${d}</td>`;
+              col++;
+              if (col === 7) {
+                rowsHtml += `<tr>${cells}</tr>`;
+                cells = '';
+                col = 0;
+              }
+            }
+            if (col > 0) {
+              while (col < 7) {
+                cells += `<td class="empty"></td>`;
+                col++;
+              }
+              rowsHtml += `<tr>${cells}</tr>`;
+            }
+            return `<div class="mini-month">
+              <div class="mm-title">${label}</div>
+              <table class="mm-tbl">
+                <thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
             </div>`;
           })
           .join('');
-        return `<div class="card">
-          <h3>${title}</h3>
-          <div class="grid dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
-          <div class="grid">${cells}</div>
-          ${evList ? `<div class="ev-box"><div class="ev-head">EVENTS & COLOR KEY</div>${evList}</div>` : ''}
+
+        const academicEv = events.filter((e) => ['REGISTRATION', 'ACADEMIC_EVENT', 'ASSIGNMENT'].includes(e.category));
+        const semInEv = events.filter((e) => e.category === 'EXAMINATION' && /in-|mid/i.test(e.title));
+        const endLabEv = events.filter((e) => e.category === 'EXAMINATION' && !/in-|mid/i.test(e.title));
+        const keyDates = events.filter((e) => ['COMMENCEMENT', 'COMPLETION', 'DEADLINE', 'HOLIDAY'].includes(e.category));
+
+        const makeRangeRows = (list) =>
+          list.map((e) => `<tr><td class="dt">${fmtShort(e.startDate)}</td><td class="dt">${fmtShort(e.endDate)}</td><td>${e.title}</td></tr>`).join('');
+
+        const keyRows = keyDates
+          .map((e) => `<tr><td class="dt">${fmtShort(e.startDate)}</td><td>${e.title}</td></tr>`)
+          .join('');
+
+        return `<div class="sem-row">
+          <div class="sem-left">
+            <div class="sem-title">${sem.name}</div>
+            <div class="mm-grid">${miniMonths}</div>
+          </div>
+          <div class="sem-mid">
+            ${academicEv.length ? `<table class="ev-tbl"><tr class="hdr-yellow"><th colspan="3">Academic events</th></tr><tr class="sub-yellow"><th>Start</th><th>End</th><th>Description</th></tr>${makeRangeRows(academicEv)}</table>` : ''}
+            ${semInEv.length ? `<table class="ev-tbl"><tr class="hdr-sub"><th colspan="3">SEM-IN / MID Term Examinations</th></tr><tr class="sub-blue"><th>Start</th><th>End</th><th>Description</th></tr>${makeRangeRows(semInEv)}</table>` : ''}
+            ${endLabEv.length ? `<table class="ev-tbl"><tr class="hdr-sub"><th colspan="3">LAB & SEM END Examinations</th></tr><tr class="sub-red"><th>Start</th><th>End</th><th>Description</th></tr>${makeRangeRows(endLabEv)}</table>` : ''}
+          </div>
+          <div class="sem-right">
+            <table class="ev-tbl">
+              <tr class="hdr-yellow"><th colspan="2">${sem.code} Key Dates</th></tr>
+              <tr class="sub-yellow"><th>Date</th><th>Description</th></tr>
+              ${keyRows || '<tr><td colspan="2">—</td></tr>'}
+            </table>
+          </div>
         </div>`;
       })
       .join('');
@@ -164,32 +201,30 @@ export default function App() {
     doc.open();
     doc.write(`<!doctype html><html><head><title>${cal.title}</title>
       <style>
-        @page{size:landscape;margin:14mm}
+        @page{size:A4 landscape;margin:5mm}
         *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
-        body{font-family:Inter,Arial,sans-serif;margin:0;padding:22px;color:#0f172a;background:#fff}
-        h1{font-size:20px;margin:0 0 6px}
-        .meta{color:#64748b;font-size:11px;margin-bottom:14px}
-        .legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-        .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:10px;font-weight:600;border:1px solid}
-        .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0}
-        .months{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-        .card{border:1px solid #e2e8f0;border-radius:12px;padding:14px;break-inside:avoid;margin-bottom:6px}
-        .card h3{font-size:14px;margin:0 0 10px;text-align:center}
-        .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-        .dow{font-size:9.5px;color:#64748b;text-align:center;font-weight:600;margin-bottom:5px}
-        .cell{height:28px;display:flex;align-items:center;justify-content:center;font-size:10.5px;border-radius:5px;border:1px solid #f1f5f9}
-        .cell.empty{border-color:transparent}
-        .cell.active{font-weight:700}
-        .ev-box{margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0}
-        .ev-head{font-size:9px;font-weight:700;color:#64748b;letter-spacing:.04em;margin-bottom:6px}
-        .ev{display:flex;align-items:flex-start;gap:6px;font-size:9.5px;line-height:1.45;margin-bottom:5px}
-        .ev .dot{margin-top:4px;width:6px;height:6px}
-        .tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-size:8px;border:1px solid}
+        body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:0;color:#0f172a;background:#fff;font-size:6.8px}
+        .sheet-header{background:#92d050;color:#0f172a;font-weight:700;text-align:center;font-size:10px;padding:3px 6px;border:1px solid #334155;margin-bottom:3px}
+        .sem-row{display:grid;grid-template-columns:1.35fr 1fr 0.75fr;gap:4px;border:1px solid #334155;padding:3px;margin-bottom:3px;break-inside:avoid}
+        .sem-title{font-weight:700;text-align:center;font-size:7.5px;margin-bottom:2px;text-transform:uppercase}
+        .mm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+        .mini-month{border:1px solid #475569}
+        .mm-title{font-weight:700;text-align:center;font-size:6.5px;padding:1px;background:#f8fafc;border-bottom:1px solid #475569}
+        .mm-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:5.8px}
+        .mm-tbl th{background:#cbd5e1;border:0.5px solid #64748b;padding:0.5px;font-weight:700;text-align:center}
+        .mm-tbl td{border:0.5px solid #94a3b8;padding:0.8px 0;text-align:center}
+        .mm-tbl td.empty{background:#f8fafc}
+        .ev-tbl{width:100%;border-collapse:collapse;margin-bottom:2px;font-size:6px}
+        .ev-tbl th,.ev-tbl td{border:0.5px solid #334155;padding:1px 2.5px;text-align:left;line-height:1.15}
+        .hdr-yellow th{background:#fff;text-align:center;font-weight:700;font-size:6.2px}
+        .hdr-sub th{background:#fff;text-align:center;font-weight:700;font-size:6px}
+        .sub-yellow th{background:#facc15;font-weight:700}
+        .sub-blue th{background:#4f81bd;color:#fff;font-weight:700}
+        .sub-red th{background:#e17c7c;color:#fff;font-weight:700}
+        .dt{white-space:nowrap;width:38px;text-align:center;font-weight:600}
       </style></head><body>
-      <h1>${cal.title}</h1>
-      <div class="meta">${cal.programLabel} · ${cal.regulation} · A.Y. ${cal.academicYear} · Source: ${cal.sourcePdf}</div>
-      <div class="legend">${legendHtml}</div>
-      <div class="months">${monthsHtml}</div>
+      <div class="sheet-header">${cal.title}</div>
+      ${semBlocks}
       </body></html>`);
     doc.close();
 
