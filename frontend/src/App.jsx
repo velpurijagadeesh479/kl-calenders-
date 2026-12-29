@@ -80,8 +80,28 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
-  const monthGrid = useMemo(() => {
-    const { year, month } = activeMonth;
+  const monthsToShow = useMemo(() => {
+    if (monthFilter !== 'All Months') {
+      const [y, m] = monthFilter.split('-');
+      return [{ year: Number(y), month: Number(m) - 1 }];
+    }
+    const keys = new Set();
+    allEvents.forEach((ev) => {
+      let cur = new Date(ev.startDate + 'T00:00:00');
+      const end = new Date(ev.endDate + 'T00:00:00');
+      while (cur <= end) {
+        keys.add(`${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}`);
+        cur.setMonth(cur.getMonth() + 1);
+        cur.setDate(1);
+      }
+    });
+    return [...keys].sort().map((ym) => {
+      const [y, m] = ym.split('-');
+      return { year: Number(y), month: Number(m) - 1 };
+    });
+  }, [monthFilter, allEvents]);
+
+  const buildMonthGrid = (year, month) => {
     const first = new Date(year, month, 1);
     const last = new Date(year, month + 1, 0);
     const startPad = first.getDay();
@@ -93,7 +113,7 @@ export default function App() {
       cells.push({ day, iso, events: dayEvents });
     }
     return cells;
-  }, [activeMonth, filteredEvents]);
+  };
 
   const shiftMonth = (delta) => {
     setActiveMonth((prev) => {
@@ -364,39 +384,71 @@ export default function App() {
                 )}
 
                 {viewMode === 'month' && (
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <button onClick={() => shiftMonth(-1)} className="p-2 border rounded-lg hover:bg-slate-100"><ChevronLeft className="w-4 h-4" /></button>
-                      <h3 className="font-bold text-slate-900">
-                        {new Date(activeMonth.year, activeMonth.month, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}
-                      </h3>
-                      <button onClick={() => shiftMonth(1)} className="p-2 border rounded-lg hover:bg-slate-100"><ChevronRight className="w-4 h-4" /></button>
-                    </div>
-                    <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500 mb-1">
-                      {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <div key={d} className="py-1">{d}</div>)}
-                    </div>
-                    <div className="grid grid-cols-7 gap-1">
-                      {monthGrid.map((cell, i) => (
-                        <div key={i} className={`min-h-[82px] p-1.5 rounded-lg border text-xs ${cell ? 'bg-white border-slate-200' : 'bg-slate-50 border-transparent'}`}>
-                          {cell && (
-                            <>
-                              <div className="font-semibold text-slate-700 mb-1">{cell.day}</div>
-                              <div className="space-y-1">
-                                {[...cell.events]
-                                  .sort((a, b) => (a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0))
-                                  .map((ev) => {
-                                    const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
-                                    return (
-                                      <div key={ev.id} className={`truncate px-1.5 py-0.5 rounded text-[10px] font-medium border ${st.badge}`} title={ev.title}>
-                                        {ev.title}
-                                      </div>
-                                    );
-                                  })}
-                              </div>
-                            </>
-                          )}
-                        </div>
+                  <div className="space-y-6">
+                    {/* Color Legend */}
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      {Object.entries(CATEGORY_STYLES).map(([key, st]) => (
+                        <span key={key} className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-medium ${st.badge}`}>
+                          <span className={`w-2 h-2 rounded-full ${st.dot}`} /> {st.label}
+                        </span>
                       ))}
+                    </div>
+
+                    {/* All Months Grid (matches official PDF layout) */}
+                    <div className={`grid gap-5 ${monthsToShow.length === 1 ? 'grid-cols-1' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
+                      {monthsToShow.map(({ year, month }) => {
+                        const cells = buildMonthGrid(year, month);
+                        const title = new Date(year, month, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+                        const monthEvents = filteredEvents.filter((ev) => {
+                          const ym = `${year}-${String(month + 1).padStart(2, '0')}`;
+                          return ev.startDate.startsWith(ym) || ev.endDate.startsWith(ym);
+                        });
+                        return (
+                          <div key={`${year}-${month}`} className="border border-slate-200 rounded-xl p-3 bg-white shadow-sm">
+                            <h3 className="font-bold text-center text-sm text-slate-900 mb-2">{title}</h3>
+                            <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-semibold text-slate-500 mb-1">
+                              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => <div key={d}>{d}</div>)}
+                            </div>
+                            <div className="grid grid-cols-7 gap-0.5">
+                              {cells.map((cell, i) => {
+                                if (!cell) return <div key={i} className="h-8" />;
+                                const primary = [...cell.events].sort((a, b) =>
+                                  a.category === 'EXAMINATION' ? -1 : b.category === 'EXAMINATION' ? 1 : 0
+                                )[0];
+                                const st = primary ? CATEGORY_STYLES[primary.category] || CATEGORY_STYLES.ACADEMIC_EVENT : null;
+                                const tooltip = cell.events.map((e) => e.title).join('\n');
+                                return (
+                                  <div
+                                    key={i}
+                                    title={tooltip || undefined}
+                                    className={`h-8 flex items-center justify-center rounded text-[11px] font-medium border ${
+                                      st ? `${st.badge} font-bold cursor-help` : 'bg-white border-slate-100 text-slate-700'
+                                    }`}
+                                  >
+                                    {cell.day}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                            {monthEvents.length > 0 && (
+                              <div className="mt-2.5 pt-2 border-t border-slate-100 space-y-1">
+                                {monthEvents.map((ev) => {
+                                  const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES.ACADEMIC_EVENT;
+                                  return (
+                                    <div key={ev.id} className="flex items-start gap-1.5 text-[10px] leading-tight">
+                                      <span className={`w-2 h-2 rounded-full mt-0.5 shrink-0 ${st.dot}`} />
+                                      <span className="text-slate-700">
+                                        <span className="font-semibold">{ev.startDate.slice(8)}</span>
+                                        {ev.endDate !== ev.startDate ? `–${ev.endDate.slice(8)}` : ''}: {ev.title}
+                                      </span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
