@@ -24,7 +24,7 @@ function monthLabel(ym) {
 }
 
 export default function App() {
-  const [showAdmin, setShowAdmin] = useState(false);
+  const [activePage, setActivePage] = useState('dashboard'); // dashboard | calendar | admin
   const [programFilter, setProgramFilter] = useState('ALL');
   const [selectedId, setSelectedId] = useState(OFFICIAL_CALENDARS[0].id);
   const [semesterFilter, setSemesterFilter] = useState('ALL');
@@ -33,6 +33,10 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState('list'); // list | month | timeline
   const [activeMonth, setActiveMonth] = useState({ year: 2026, month: 7 }); // August 2026
+
+  const showAdmin = activePage === 'admin';
+  const showCalendar = activePage === 'calendar';
+  const setShowAdmin = (val) => setActivePage(val ? 'admin' : 'dashboard');
 
   const visibleCalendars = useMemo(() => {
     if (programFilter === 'ALL') return OFFICIAL_CALENDARS;
@@ -152,6 +156,9 @@ export default function App() {
         </main>
       ) : (
         <main className="flex-1 pb-12">
+          {/* Dashboard Page */}
+          {!showCalendar && (
+          <>
           {/* Centered Welcome Heading (matching template) */}
           <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-6 text-center">
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
@@ -223,7 +230,8 @@ export default function App() {
                             onClick={() => {
                               setSelectedId(cal.id);
                               setSemesterFilter('ALL');
-                              document.getElementById('calendar-viewer')?.scrollIntoView({ behavior: 'smooth' });
+                              setActivePage('calendar');
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
                             }}
                             className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold text-white transition ${
                               isOrange
@@ -235,14 +243,14 @@ export default function App() {
                           </button>
                           <button
                             onClick={() => downloadJson(cal)}
-                            title="Download JSON"
-                            className={`p-2.5 rounded-xl border transition ${
+                            title="Download Calendar"
+                            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border text-xs font-semibold transition ${
                               isOrange
-                                ? 'bg-orange-50 border-orange-100 text-orange-500 hover:bg-orange-100'
-                                : 'bg-emerald-50 border-emerald-100 text-emerald-600 hover:bg-emerald-100'
+                                ? 'bg-orange-50 border-orange-100 text-orange-600 hover:bg-orange-100'
+                                : 'bg-emerald-50 border-emerald-100 text-emerald-700 hover:bg-emerald-100'
                             }`}
                           >
-                            <Download className="w-4 h-4" />
+                            <Download className="w-4 h-4" /> Download
                           </button>
                         </div>
                       </div>
@@ -252,9 +260,26 @@ export default function App() {
               </div>
             </div>
           </section>
+          </>
+          )}
 
-          {/* Interactive Calendar Viewer */}
+          {/* Separate Calendar Detail Page */}
+          {showCalendar && (
           <section id="calendar-viewer" className="max-w-5xl mx-auto px-4 sm:px-6 mt-8">
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <button
+                onClick={() => setActivePage('dashboard')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition"
+              >
+                <ChevronLeft className="w-4 h-4" /> Back to Dashboard
+              </button>
+              <button
+                onClick={() => downloadJson(selectedCalendar)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00B800] text-white text-sm font-semibold hover:bg-[#009900] shadow-sm transition"
+              >
+                <Download className="w-4 h-4" /> Download
+              </button>
+            </div>
             <div className="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
               <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
@@ -413,6 +438,7 @@ export default function App() {
               </div>
             </div>
           </section>
+          )}
         </main>
       )}
 
